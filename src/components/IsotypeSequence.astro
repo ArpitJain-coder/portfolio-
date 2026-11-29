@@ -1,0 +1,420 @@
+---
+import { PROFILE } from '../data/portfolio';
+import { AJ_LOGO_PATHS } from '../data/logo';
+---
+
+<section class="isotype-sequence px-site-margin pb-section-high" data-isotype-sequence="">
+  <div class="isotype-sequence__stage" data-isotype-stage="">
+    <!-- Centered start: 3D carved AJ monogram canvas with flat SVG stacked on top -->
+    <div class="isotype-sequence__hero" data-isotype-hero="">
+      <div class="isotype-sequence__frame relative aspect-square" data-isotype-frame="" style="--isotype-size: 0.78;">
+        <div class="absolute inset-0" data-isotype-embossed="">
+          <div aria-label="Arpit Jain carved AJ logo" class="embossed-isotype relative size-full" data-embossed-isotype="" role="img">
+            <canvas aria-hidden="true" class="embossed-isotype__canvas absolute inset-0 block size-full"></canvas>
+            <img
+              alt=""
+              aria-hidden="true"
+              class="embossed-isotype__fallback absolute inset-0 m-auto hidden w-[55%] opacity-20"
+              src="/logo-files/aj-logo.svg"
+            />
+          </div>
+        </div>
+
+        <svg aria-hidden="true" class="isotype-sequence__flat text-neutral-900" data-isotype-flat="" viewBox="0 0 100 100">
+          <path fill="currentColor" d={AJ_LOGO_PATHS.a}></path>
+          <path fill="currentColor" d={AJ_LOGO_PATHS.j}></path>
+          <path fill="currentColor" d={AJ_LOGO_PATHS.spark}></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- End state: monogram slot + studio still life + Arpit Jain presentation card -->
+    <div class="isotype-sequence__row grid grid-cols-12 gap-gutter" data-isotype-row="">
+      <div class="col-span-6 lg:col-span-4 aspect-square" data-isotype-slot=""></div>
+
+      <div class="overflow-hidden rounded-lg bg-neutral-900 col-span-6 lg:col-span-4 aspect-square" data-isotype-block="true">
+        <img
+          alt="Arpit Jain portrait"
+          class="block size-full object-cover object-[50%_24%]"
+          decoding="async"
+          draggable="false"
+          height="1024"
+          loading="lazy"
+          sizes="(max-width: 1023px) 50vw, 34vw"
+          src="/about/arpit-portrait.webp"
+          srcset="/about/arpit-portrait-600.webp 600w, /about/arpit-portrait.webp 768w"
+          width="768"
+        />
+      </div>
+
+      <article
+        class="@container overflow-hidden rounded-lg bg-neutral-900/5 text-neutral-900 col-span-12 lg:col-span-4 aspect-auto lg:aspect-square"
+        data-isotype-block="true"
+      >
+        <div class="presentation-card__inner flex size-full flex-col justify-between max-lg:gap-8">
+          <header class="flex flex-col gap-1.5 @sm:gap-2.5">
+            <h3 class="presentation-card__name type-author-semibold-32">{PROFILE.name}</h3>
+            <p class="presentation-card__role hidden type-author-medium-18 @[9rem]:block">
+              ML / AI Engineer · Gemini Ambassador
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-4 @sm:gap-5">
+            <p class="presentation-card__bio hidden type-author-medium-18 @[12rem]:block">
+              {PROFILE.aboutBio}
+            </p>
+            <dl class="hidden gap-gutter border-t border-neutral-900/15 pt-3 @[19rem]:grid @[19rem]:grid-cols-2">
+              <div class="flex flex-col gap-0.5">
+                <dt class="type-author-semibold-14 text-neutral-700">Based in</dt>
+                <dd class="presentation-card__meta type-author-medium-18">{PROFILE.shortLocation}</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt class="type-author-semibold-14 text-neutral-700">Degree</dt>
+                <dd class="presentation-card__meta type-author-medium-18">BCA AI &amp; DS · 2028</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .isotype-sequence__stage {
+    gap: var(--spacing-section-medium);
+    flex-direction: column;
+    display: flex;
+  }
+
+  .isotype-sequence__hero {
+    justify-content: center;
+    display: flex;
+  }
+
+  .isotype-sequence__frame {
+    width: min(100%, 45rem);
+  }
+
+  @media (height <= 30rem) {
+    .isotype-sequence__frame {
+      width: min(100%, 70svh);
+    }
+  }
+
+  .isotype-sequence__flat {
+    width: calc(var(--isotype-size) * 100%);
+    height: calc(var(--isotype-size) * 100%);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    margin: auto;
+    position: absolute;
+    inset: 0;
+  }
+
+  .isotype-sequence.is-animated .isotype-sequence__stage {
+    display: grid;
+  }
+
+  .isotype-sequence.is-animated .isotype-sequence__hero,
+  .isotype-sequence.is-animated .isotype-sequence__row {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .isotype-sequence.is-animated .isotype-sequence__hero {
+    z-index: 1;
+    position: relative;
+  }
+
+  .isotype-sequence.is-animated .isotype-sequence__frame {
+    width: min(100%, 45rem, 90svh);
+  }
+
+  .embossed-isotype__canvas {
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  .embossed-isotype.is-ready .embossed-isotype__canvas {
+    opacity: 1;
+  }
+
+  .embossed-isotype.is-fallback .embossed-isotype__fallback {
+    display: block;
+  }
+
+  .presentation-card__inner {
+    padding: clamp(0.75rem, 6.5cqi, 2.25rem);
+  }
+
+  .presentation-card__name {
+    font-size: min(var(--text-fluid-32), 10.5cqi);
+  }
+
+  .presentation-card__role {
+    font-size: min(var(--text-fluid-18), 5.6cqi);
+  }
+
+  .presentation-card__bio {
+    font-size: min(var(--text-fluid-18), 5.2cqi);
+    line-height: 1.32;
+  }
+
+  .presentation-card__meta {
+    font-size: min(var(--text-fluid-18), 5.2cqi);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Carved 2.5D bevel AJ + Spark monogram canvas renderer with smooth pointer-tracked light angle
+  function mountCarvedCanvas(host: HTMLElement) {
+    const canvas = host.querySelector('canvas');
+    if (!canvas) return () => {};
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      host.classList.add('is-fallback');
+      return () => {};
+    }
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flatPaths = host
+      .closest('[data-isotype-frame]')
+      ?.querySelectorAll<SVGPathElement>('[data-isotype-flat] path');
+    const paths = Array.from(flatPaths ?? []).map((el) => new Path2D(el.getAttribute('d') ?? ''));
+    if (!paths.length) {
+      host.classList.add('is-fallback');
+      return () => {};
+    }
+
+    const combinedMark = new Path2D();
+    for (const p of paths) combinedMark.addPath(p);
+
+    const drawMark = (target: CanvasRenderingContext2D, style: string | CanvasGradient) => {
+      target.fillStyle = style;
+      for (const p of paths) target.fill(p);
+    };
+
+    const strokeMark = (target: CanvasRenderingContext2D) => {
+      target.lineWidth = 3.8;
+      target.lineJoin = 'round';
+      target.lineCap = 'round';
+      target.miterLimit = 2;
+      for (const p of paths) target.stroke(p);
+    };
+
+    let raf = 0;
+    let targetTiltX = 0.25;
+    let targetTiltY = -0.35;
+    let tiltX = 0.25;
+    let tiltY = -0.35;
+    let inView = false;
+
+    const off = document.createElement('canvas');
+    const octx = off.getContext('2d');
+
+    const render = () => {
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(240, Math.min(720, Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2))));
+      if (!size || !octx) return;
+      if (canvas.width !== size || canvas.height !== size) {
+        canvas.width = size;
+        canvas.height = size;
+        off.width = size;
+        off.height = size;
+      }
+
+      ctx.clearRect(0, 0, size, size);
+      octx.clearRect(0, 0, size, size);
+      const pad = size * 0.14;
+      const scale = (size - pad * 2) / 100;
+
+      // 1. Subtle bright rim highlight underneath
+      ctx.save();
+      ctx.translate(pad + tiltX * 1.6 * scale, pad + tiltY * 1.6 * scale);
+      ctx.scale(scale, scale);
+      drawMark(ctx, '#fbf8f2');
+      ctx.restore();
+
+      // 2. Render seamless carved gradient + inner shadow into offscreen mask
+      octx.save();
+      octx.translate(pad, pad);
+      octx.scale(scale, scale);
+      const grad = octx.createLinearGradient(50 - tiltX * 50, 50 - tiltY * 50, 50 + tiltX * 50, 50 + tiltY * 50);
+      grad.addColorStop(0, '#dad2c5');
+      grad.addColorStop(0.55, '#eae3d6');
+      grad.addColorStop(1, '#f4efe6');
+      drawMark(octx, grad);
+
+      octx.clip(combinedMark, 'evenodd');
+      octx.globalCompositeOperation = 'source-atop';
+      octx.strokeStyle = 'rgba(37, 37, 37, 0.17)';
+      octx.shadowColor = 'rgba(37, 37, 37, 0.28)';
+      octx.shadowBlur = 7;
+      octx.shadowOffsetX = -tiltX * 5;
+      octx.shadowOffsetY = -tiltY * 5;
+      strokeMark(octx);
+      octx.restore();
+
+      ctx.drawImage(off, 0, 0);
+    };
+
+    const tick = () => {
+      raf = 0;
+      if (!inView || reduced) return;
+      tiltX += (targetTiltX - tiltX) * 0.08;
+      tiltY += (targetTiltY - tiltY) * 0.08;
+      render();
+      if (Math.abs(targetTiltX - tiltX) > 0.002 || Math.abs(targetTiltY - tiltY) > 0.002) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || reduced) return;
+      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      targetTiltX = nx * 0.65;
+      targetTiltY = ny * 0.65;
+      if (inView && !raf) raf = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) {
+        render();
+        host.classList.add('is-ready');
+      }
+    });
+    io.observe(host);
+
+    const ro = new ResizeObserver(() => render());
+    ro.observe(host);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    render();
+    host.classList.add('is-ready');
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('pointermove', onMove);
+    };
+  }
+
+  let cleanupSeq: (() => void) | undefined;
+  let cleanupCanvas: (() => void) | undefined;
+
+  function initSequence() {
+    cleanupSeq?.();
+    cleanupCanvas?.();
+    cleanupSeq = undefined;
+    cleanupCanvas = undefined;
+
+    const embossed = document.querySelector<HTMLElement>('[data-embossed-isotype]');
+    if (embossed) cleanupCanvas = mountCarvedCanvas(embossed);
+
+    const section = document.querySelector<HTMLElement>('[data-isotype-sequence]');
+    if (!section) return;
+    const stage = section.querySelector<HTMLElement>('[data-isotype-stage]');
+    const frame = section.querySelector<HTMLElement>('[data-isotype-frame]');
+    const embossedWrap = section.querySelector<HTMLElement>('[data-isotype-embossed]');
+    const flat = section.querySelector<SVGElement>('[data-isotype-flat]');
+    const slot = section.querySelector<HTMLElement>('[data-isotype-slot]');
+    const blocks = Array.from(section.querySelectorAll<HTMLElement>('[data-isotype-block]'));
+    if (!stage || !frame || !embossedWrap || !flat || !slot || !blocks.length) return;
+
+    const mm = gsap.matchMedia();
+    mm.add(
+      '(prefers-reduced-motion: no-preference) and (min-height: 481px)',
+      () => {
+        const radius = getComputedStyle(blocks[0]).borderTopLeftRadius || '0px';
+        section.classList.add('is-animated');
+        gsap.set(flat, { opacity: 0, x: 0, y: 0, scale: 1, rotation: 0, transformOrigin: '50% 50%' });
+        gsap.set(embossedWrap, { opacity: 1 });
+
+        const revealTl = gsap.timeline({ paused: true }).fromTo(
+          blocks,
+          { clipPath: `inset(100% 0% 0% 0% round ${radius})`, yPercent: 6 },
+          { clipPath: `inset(0% 0% 0% 0% round ${radius})`, yPercent: 0, duration: 0.65, stagger: 0.12, ease: 'power3.out' }
+        );
+
+        const getTargetTransform = () => {
+          const fr = frame.getBoundingClientRect();
+          const sr = slot.getBoundingClientRect();
+          const ratio = parseFloat(getComputedStyle(frame).getPropertyValue('--isotype-size')) || 1;
+          const flatW = fr.width * ratio;
+          return {
+            x: sr.left + sr.width / 2 - (fr.left + fr.width / 2),
+            y: sr.top + sr.height / 2 - (fr.top + fr.height / 2),
+            scale: sr.width / Math.max(flatW, 1),
+          };
+        };
+
+        const seqTl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: stage,
+            start: 'center center',
+            end: () => `+=${seqTl.duration() * 0.5 * window.innerHeight}`,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: () => {
+              if (seqTl.time() >= seqTl.labels.locked - 0.15) {
+                revealTl.timeScale(1).play();
+              } else if (revealTl.progress() > 0) {
+                revealTl.timeScale(1.8).reverse();
+              }
+            },
+          },
+        });
+
+        seqTl
+          .to({}, { duration: 0.4 })
+          .addLabel('flatten')
+          .to(flat, { opacity: 1, duration: 1 })
+          .to(embossedWrap, { opacity: 0, duration: 0.4 }, 'flatten+=0.6')
+          .addLabel('move')
+          .to(
+            flat,
+            {
+              x: () => getTargetTransform().x,
+              y: () => getTargetTransform().y,
+              scale: () => getTargetTransform().scale,
+              rotation: 0,
+              duration: 1.4,
+              ease: 'power2.inOut',
+            }
+          )
+          .addLabel('locked')
+          .to({}, { duration: 0.8 });
+
+        return () => {
+          revealTl.kill();
+          section.classList.remove('is-animated');
+          gsap.set([flat, embossedWrap, ...blocks], { clearProps: 'all' });
+        };
+      },
+      section
+    );
+
+    cleanupSeq = () => mm.revert();
+  }
+
+  document.addEventListener('astro:page-load', initSequence);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupSeq?.();
+    cleanupCanvas?.();
+    cleanupSeq = undefined;
+    cleanupCanvas = undefined;
+  });
+</script>

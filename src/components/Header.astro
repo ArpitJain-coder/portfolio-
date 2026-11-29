@@ -1,0 +1,620 @@
+---
+import CtaButton from './CtaButton.astro';
+import { PROFILE } from '../data/portfolio';
+import { AJ_LOGO_PATHS } from '../data/logo';
+---
+
+<site-header data-astro-transition-persist="site-header-en">
+  <header>
+    <a
+      aria-label="Home"
+      class="site-logo fixed top-0 left-0 z-60 block px-site-margin pt-site-margin mix-blend-difference"
+      data-menu-logo=""
+      href="/"
+    >
+      <svg
+        aria-label="AJ logo"
+        class="site-logo-svg mt-0.5 h-9 w-9 sm:mt-0 sm:h-11 sm:w-11"
+        role="img"
+        viewBox="0 0 100 100"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path fill="#CDC8BF" d={AJ_LOGO_PATHS.a}></path>
+        <path fill="#CDC8BF" d={AJ_LOGO_PATHS.j}></path>
+        <g class="site-logo-mark" style={`transform-origin: ${AJ_LOGO_PATHS.sparkOrigin};`}>
+          <path fill="#CDC8BF" d={AJ_LOGO_PATHS.spark}></path>
+        </g>
+      </svg>
+    </a>
+
+    <div
+      class="menu-actions fixed top-0 right-0 z-60 flex h-10 items-center gap-2 pr-site-margin box-content pt-site-margin"
+      data-menu-actions=""
+    >
+      <CtaButton
+        href={PROFILE.emailHref}
+        label="Talk to Arpit"
+        variant="black"
+        size="md"
+        icon={true}
+        class="header-talk-cta"
+      />
+      <CtaButton
+        href="/resume/"
+        label="Resume"
+        variant="white"
+        size="md"
+        icon={false}
+      />
+      <CtaButton
+        isButton={true}
+        label="Menu"
+        variant="white"
+        size="md"
+        icon={false}
+        ariaControls="site-menu"
+        ariaExpanded="false"
+        dataMenuToggle={true}
+        dataLabelClosed="Menu"
+        dataLabelOpen="Close"
+      />
+    </div>
+  </header>
+
+  <div aria-hidden="true" class="menu-scrim fixed inset-0 z-40" data-menu-scrim=""></div>
+
+  <div
+    aria-label="Site menu"
+    class="menu-panel fixed top-0 left-0 z-50 h-dvh w-screen bg-neutral-900 text-neutral-100"
+    data-menu-panel=""
+    id="site-menu"
+  >
+    <div class="menu-inner flex h-full flex-col justify-between p-site-margin" data-menu-inner="">
+      <nav aria-label="Main">
+        <ul class="flex flex-col">
+          <li class="line-wrapper">
+            <a class="menu-link type-clash-semibold-32 group flex items-baseline gap-4" data-menu-link="" href="/">
+              <span class="menu-link-label">Home</span>
+            </a>
+          </li>
+          <li class="line-wrapper">
+            <a class="menu-link type-clash-semibold-32 group flex items-baseline gap-4" data-menu-link="" href="/work/">
+              <span class="menu-link-label">Work</span>
+            </a>
+          </li>
+          <li class="line-wrapper">
+            <a class="menu-link type-clash-semibold-32 group flex items-baseline gap-4" data-menu-link="" href="/about/">
+              <span class="menu-link-label">About</span>
+            </a>
+          </li>
+          <li class="line-wrapper">
+            <a class="menu-link type-clash-semibold-32 group flex items-baseline gap-4" data-menu-link="" href="/resume/">
+              <span class="menu-link-label">Resume</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div
+        class="flex flex-col gap-6 font-author text-fluid-16 sm:flex-row sm:items-end sm:justify-between"
+        data-menu-footer=""
+      >
+        <div class="flex flex-col gap-1">
+          <a class="menu-meta-link" href={PROFILE.emailHref}>
+            {PROFILE.email}
+          </a>
+          <a class="menu-meta-link text-neutral-100/70" href={PROFILE.phoneHref}>
+            {PROFILE.phone} · {PROFILE.shortLocation}
+          </a>
+        </div>
+
+        <ul class="menu-meta-links flex gap-6">
+          <li>
+            <a class="menu-meta-link" href={PROFILE.linkedin} rel="noopener noreferrer" target="_blank">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a class="menu-meta-link" href={PROFILE.github} rel="noopener noreferrer" target="_blank">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</site-header>
+
+<style is:global>
+  site-header {
+    --menu-width: 100vw;
+    display: contents;
+  }
+
+  @media (width >= 40rem) {
+    site-header {
+      --menu-width: clamp(24rem, 40vw, 48rem);
+    }
+  }
+
+  .menu-panel {
+    visibility: hidden;
+    transform: translate(100vw);
+  }
+
+  .menu-inner {
+    width: var(--menu-width);
+    overscroll-behavior: contain;
+    position: relative;
+    overflow-y: auto;
+  }
+
+  .menu-scrim {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    background-color: #00000059;
+  }
+
+  .menu-actions,
+  .site-logo {
+    will-change: transform;
+  }
+
+  .site-logo-mark {
+    --logo-turn: 90deg;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: rotate(0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-logo:hover .site-logo-mark {
+      transform: rotate(var(--logo-turn));
+    }
+  }
+
+  .site-logo:focus-visible .site-logo-mark {
+    transform: rotate(var(--logo-turn));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-logo-mark {
+      transition: none;
+    }
+  }
+
+  site-header[data-revealing]:not([data-overlaps]) :is(.site-logo, .menu-actions) {
+    z-index: 45;
+  }
+
+  site-header[data-overlaps]:is([data-open], [data-covering]) .menu-actions [data-variant='black'] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-100) 25%, transparent);
+  }
+
+  .menu-link {
+    color: var(--color-neutral-100);
+    transition: color 0.25s;
+  }
+
+  .menu-link-label {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    display: inline-block;
+  }
+
+  nav:has(.menu-link:hover) .menu-link:not(:hover) {
+    color: color-mix(in srgb, var(--color-neutral-100) 40%, transparent);
+  }
+
+  .menu-link:is(:hover, :focus-visible) .menu-link-label {
+    transform: translate(0.25em);
+  }
+
+  .menu-link[aria-current='page'] .menu-link-label:after {
+    content: '✦';
+    font-size: 0.68em;
+    margin-left: 0.25em;
+    vertical-align: 0.14em;
+  }
+
+  .menu-link:focus-visible {
+    outline: none;
+  }
+
+  .menu-link:focus-visible .menu-link-label {
+    text-underline-offset: 0.12em;
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .menu-meta-link:focus-visible {
+    outline: 2px solid var(--color-neutral-100);
+    outline-offset: 4px;
+  }
+
+  .menu-meta-link {
+    color: var(--color-neutral-100);
+  }
+
+  @media (width <= 26.25rem) {
+    .cta-button.header-talk-cta {
+      display: none;
+    }
+  }
+
+  @media (width <= 39.99rem) {
+    .menu-inner {
+      padding-top: calc(var(--spacing-site-margin) + 2.5rem + 1.5rem);
+    }
+
+    .menu-link {
+      font-size: clamp(2.1rem, 11vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    .menu-meta-link {
+      padding-block: 0.5rem;
+      display: inline-block;
+    }
+  }
+
+  @media (height <= 31rem) {
+    .menu-inner {
+      padding-top: calc(var(--spacing-site-margin) + 2.5rem + 0.75rem);
+      gap: 1.25rem;
+    }
+
+    .menu-link {
+      font-size: clamp(1.5rem, 6vh, 2.25rem);
+      line-height: 1.12;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollSmoother } from 'gsap/ScrollSmoother';
+
+  const PUSH_OPEN = 0.18;
+  const PUSH_REVEAL = 0.12;
+  const GAP = 8;
+  const MAX_COVER_WAIT = 2000;
+  const norm = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
+
+  class SiteHeader extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      const host = this;
+      const toggle = host.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const toggleLabel = toggle?.querySelector<HTMLElement>('[data-cta-label]');
+      const actions = host.querySelector<HTMLElement>('[data-menu-actions]');
+      const logo = host.querySelector<HTMLElement>('[data-menu-logo]');
+      const panel = host.querySelector<HTMLElement>('[data-menu-panel]');
+      const inner = host.querySelector<HTMLElement>('[data-menu-inner]');
+      const scrim = host.querySelector<HTMLElement>('[data-menu-scrim]');
+      const footer = host.querySelector<HTMLElement>('[data-menu-footer]');
+      const links = [...host.querySelectorAll<HTMLAnchorElement>('[data-menu-link]')];
+
+      if (!toggle || !toggleLabel || !actions || !logo || !panel || !inner || !scrim) return;
+
+      const ac = new AbortController();
+      const { signal } = ac;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let state: 'idle' | 'open' | 'closing' | 'leaving' | 'revealing' = 'idle';
+      let panelTween: gsap.core.Tween | undefined;
+      let linksTl: gsap.core.Timeline | undefined;
+      const edge = { edge: 0 };
+
+      const setPanelX = gsap.quickSetter(panel, 'x', 'px');
+      const setActionsX = gsap.quickSetter(actions, 'x', 'px');
+      const setLogoX = gsap.quickSetter(logo, 'x', 'px');
+      const wrapper = () => document.querySelector<HTMLElement>('#smooth-wrapper');
+
+      const measure = () => {
+        const vw = window.innerWidth;
+        const menuW = inner.offsetWidth;
+        const overlaps = menuW >= vw - 1;
+        const padR = parseFloat(getComputedStyle(logo).paddingRight) || 0;
+        host.toggleAttribute('data-overlaps', overlaps);
+        return {
+          vw,
+          menuW,
+          overlaps,
+          actionsLeft: vw - actions.offsetWidth,
+          logoRight: logo.offsetWidth - padR,
+        };
+      };
+
+      let dims = measure();
+      edge.edge = dims.vw;
+      gsap.set(panel, { x: dims.vw });
+
+      const openEdge = () => (dims.overlaps ? 0 : dims.vw - dims.menuW);
+
+      const render = () => {
+        const { vw, menuW, overlaps, actionsLeft, logoRight } = dims;
+        const cur = edge.edge;
+        const wrap = wrapper();
+        const factor = reduced.matches ? 0 : 1;
+
+        setPanelX(cur);
+        panel.style.visibility = cur > -vw && cur < vw ? 'visible' : 'hidden';
+
+        let alpha = 0;
+        if (state === 'revealing') {
+          alpha = (vw + cur) / vw;
+          if (wrap) gsap.set(wrap, { x: (vw + cur) * PUSH_REVEAL * factor });
+        } else {
+          const offset = vw - cur;
+          alpha = Math.min(1, offset / Math.max(1, menuW));
+          if (wrap) gsap.set(wrap, { x: -offset * PUSH_OPEN * factor });
+          if (!overlaps) {
+            const ax = Math.min(0, cur - vw);
+            const lx = Math.min(0, actionsLeft + ax - GAP - logoRight);
+            setActionsX(ax);
+            setLogoX(lx);
+          }
+        }
+        scrim.style.opacity = String(alpha);
+        scrim.style.visibility = alpha > 0 ? 'visible' : 'hidden';
+      };
+
+      const slideTo = (target: number, duration: number, ease: string) => {
+        panelTween?.kill();
+        if (reduced.matches || duration <= 0) {
+          edge.edge = target;
+          render();
+          return Promise.resolve(true);
+        }
+        return new Promise<boolean>((resolve) => {
+          panelTween = gsap.to(edge, {
+            edge: target,
+            duration,
+            ease,
+            onUpdate: render,
+            onComplete: () => resolve(true),
+            onInterrupt: () => resolve(false),
+          });
+        });
+      };
+
+      const setToggleText = (text: string, animate = true) => {
+        if (toggleLabel.textContent?.trim() === text) return;
+        if (!animate || reduced.matches) {
+          gsap.killTweensOf(toggleLabel);
+          gsap.set(toggleLabel, { opacity: 1 });
+          toggleLabel.textContent = text;
+          return;
+        }
+        gsap
+          .timeline()
+          .to(toggleLabel, { opacity: 0, duration: 0.12, ease: 'power1.in' })
+          .add(() => {
+            toggleLabel.textContent = text;
+          })
+          .to(toggleLabel, { opacity: 1, duration: 0.2, ease: 'power1.out' });
+      };
+
+      const setOpenUI = (isOpen: boolean, animate = true) => {
+        host.toggleAttribute('data-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        setToggleText(
+          isOpen ? toggle.dataset.labelOpen ?? 'Close' : toggle.dataset.labelClosed ?? 'Menu',
+          animate
+        );
+      };
+
+      const lockScroll = (locked: boolean) => {
+        const sm = ScrollSmoother.get();
+        if (sm) sm.paused(locked);
+        document.documentElement.style.overflow = locked && !sm ? 'hidden' : '';
+      };
+
+      const setInert = (inert: boolean) => {
+        const w = wrapper();
+        if (w) w.inert = inert;
+      };
+
+      const resetIdle = () => {
+        panelTween?.kill();
+        linksTl?.kill();
+        state = 'idle';
+        dims = measure();
+        edge.edge = dims.vw;
+        host.removeAttribute('data-revealing');
+        host.removeAttribute('data-covering');
+        setOpenUI(false, false);
+        gsap.set(panel, { x: dims.vw, visibility: 'hidden' });
+        gsap.set(scrim, { clearProps: 'opacity,visibility' });
+        gsap.set([actions, logo], { clearProps: 'transform' });
+        gsap.set(inner, { clearProps: 'opacity' });
+        const w = wrapper();
+        if (w) {
+          gsap.set(w, { clearProps: 'transform' });
+          w.inert = false;
+        }
+        lockScroll(false);
+      };
+
+      const openMenu = () => {
+        if (state !== 'idle' && state !== 'closing') return;
+        dims = measure();
+        state = 'open';
+        setOpenUI(true);
+        lockScroll(true);
+        setInert(true);
+        gsap.set(inner, { opacity: 1 });
+        slideTo(openEdge(), 1, 'expo.out');
+        linksTl?.kill();
+        if (!reduced.matches) {
+          linksTl = gsap.timeline({ delay: 0.15 });
+          linksTl.fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0);
+          if (footer) {
+            linksTl.fromTo(footer, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.25);
+          }
+        }
+        requestAnimationFrame(() => links[0]?.focus({ preventScroll: true }));
+      };
+
+      const closeMenu = async () => {
+        if (state !== 'open') return;
+        state = 'closing';
+        setOpenUI(false);
+        toggle.focus({ preventScroll: true });
+        if ((await slideTo(dims.vw, 0.8, 'expo.inOut')) && state === 'closing') {
+          resetIdle();
+        }
+      };
+
+      const coverScreen = async () => {
+        dims = measure();
+        const fromIdle = state === 'idle';
+        if (state !== 'revealing') state = 'leaving';
+        host.setAttribute('data-covering', '');
+        lockScroll(true);
+        setInert(true);
+        linksTl?.kill();
+        if (fromIdle) {
+          gsap.set(inner, { opacity: 0 });
+        } else {
+          gsap.to(inner, { opacity: 0, duration: 0.3, ease: 'power1.out' });
+        }
+        await slideTo(0, fromIdle ? 0.9 : 0.75, 'power3.inOut');
+      };
+
+      const revealScreen = async () => {
+        dims = measure();
+        state = 'revealing';
+        host.setAttribute('data-revealing', '');
+        gsap.set([actions, logo], { clearProps: 'transform' });
+        document.documentElement.style.overflow = '';
+        edge.edge = 0;
+        render();
+        await new Promise((r) => requestAnimationFrame(r));
+        if ((await slideTo(-dims.vw, 1.0, 'power4.inOut')) && state === 'revealing') {
+          resetIdle();
+        }
+      };
+
+      const markCurrent = () => {
+        const cur = norm(location.pathname);
+        for (const a of links) {
+          if (norm(a.pathname) === cur) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        }
+      };
+
+      markCurrent();
+
+      document.addEventListener(
+        'astro:before-preparation',
+        (ev: any) => {
+          if (reduced.matches) return;
+          const loader = ev.loader;
+          const cov = coverScreen();
+          const timeout = new Promise((r) => setTimeout(r, MAX_COVER_WAIT));
+          ev.loader = async () => {
+            await Promise.all([loader(), Promise.race([cov, timeout])]);
+          };
+        },
+        { signal }
+      );
+
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          if (state === 'leaving' || state === 'revealing') {
+            panelTween?.kill();
+            edge.edge = 0;
+            render();
+            host.setAttribute('data-revealing', '');
+            ScrollSmoother.get()?.paused(false);
+            gsap.set([actions, logo], { clearProps: 'transform' });
+            setOpenUI(false, false);
+            return;
+          }
+          resetIdle();
+        },
+        { signal }
+      );
+
+      document.addEventListener(
+        'astro:page-load',
+        () => {
+          markCurrent();
+          if (host.hasAttribute('data-revealing') && state !== 'idle') {
+            revealScreen();
+          }
+        },
+        { signal }
+      );
+
+      toggle.addEventListener(
+        'click',
+        () => {
+          if (state === 'open') closeMenu();
+          else if (state === 'idle' || state === 'closing') openMenu();
+        },
+        { signal }
+      );
+
+      scrim.addEventListener('click', () => void closeMenu(), { signal });
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu(), { signal });
+
+      panel.addEventListener(
+        'click',
+        (e) => {
+          const a = (e.target as Element).closest('a');
+          if (a && !a.target && a.origin === location.origin && norm(a.pathname) === norm(location.pathname) && !a.hash) {
+            e.preventDefault();
+            closeMenu();
+          }
+        },
+        { signal }
+      );
+
+      window.addEventListener(
+        'resize',
+        () => {
+          dims = measure();
+          if (state === 'idle') {
+            edge.edge = dims.vw;
+            gsap.set(panel, { x: dims.vw });
+            return;
+          }
+          if (state === 'open' && !panelTween?.isActive()) {
+            edge.edge = openEdge();
+          }
+          render();
+        },
+        { signal }
+      );
+
+      this.cleanup = () => {
+        ac.abort();
+        panelTween?.kill();
+        linksTl?.kill();
+        const w = wrapper();
+        if (w) {
+          w.inert = false;
+          gsap.set(w, { clearProps: 'transform' });
+        }
+        ScrollSmoother.get()?.paused(false);
+        document.documentElement.style.overflow = '';
+      };
+    }
+
+    disconnectedCallback() {
+      queueMicrotask(() => {
+        if (!this.isConnected) {
+          this.cleanup?.();
+          this.cleanup = undefined;
+        }
+      });
+    }
+  }
+
+  customElements.get('site-header') || customElements.define('site-header', SiteHeader);
+</script>

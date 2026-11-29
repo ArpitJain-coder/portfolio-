@@ -1,0 +1,168 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Grain from '../components/Grain.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Arpit Jain — Aspiring ML / AI Engineer',
+  description = 'BCA student in Artificial Intelligence & Data Science at JECRC University building end-to-end ML, NLP, geospatial, and predictive modeling systems in Python.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scrollbar-none">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link as="font" crossorigin="" href="/fonts/ClashGrotesk-Variable.woff2" rel="preload" type="font/woff2" />
+    <link as="font" crossorigin="" href="/fonts/Author-Variable.woff2" rel="preload" type="font/woff2" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <meta name="theme-color" content="#f2ede4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <ClientRouter />
+  </head>
+  <body class="bg-neutral-100">
+    <Header />
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <slot />
+        <Footer />
+      </div>
+    </div>
+    <Grain />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { ScrollSmoother } from 'gsap/ScrollSmoother';
+      import { initDarkReveals, destroyDarkReveals } from '../scripts/darkReveal';
+
+      gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      let mm: gsap.MatchMedia | undefined;
+      let fontsQueued = false;
+
+      function refreshTriggers() {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+        if (!fontsQueued) {
+          fontsQueued = true;
+          document.fonts.ready.then(() => {
+            fontsQueued = false;
+            ScrollTrigger.sort();
+            ScrollTrigger.refresh();
+          });
+        }
+      }
+
+      function resolveHashTarget(hash: string) {
+        if (hash.length < 2) return null;
+        try {
+          return document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch {
+          return null;
+        }
+      }
+
+      function scrollToTarget(el: HTMLElement, animate: boolean) {
+        const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        const smoother = ScrollSmoother.get();
+        if (smoother) {
+          const curY = Number(gsap.getProperty(smoother.content(), 'y')) || 0;
+          const top = el.getBoundingClientRect().top - curY;
+          smoother.scrollTo(Math.max(0, top - margin), animate);
+        } else {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: animate && !reduced ? 'smooth' : 'auto', block: 'start' });
+        }
+      }
+
+      function setupSmoother() {
+        mm?.revert();
+        mm = undefined;
+        const wrapper = document.querySelector<HTMLElement>('#smooth-wrapper');
+        const content = document.querySelector<HTMLElement>('#smooth-content');
+        if (!wrapper || !content) return;
+
+        mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
+          const smoother = ScrollSmoother.create({
+            wrapper,
+            content,
+            smooth: 1.1,
+            smoothTouch: 0,
+            effects: false,
+          });
+
+          const onWrapperScroll = () => {
+            const st = wrapper.scrollTop;
+            if (st) {
+              wrapper.scrollTop = 0;
+              smoother.scrollTo(smoother.scrollTop() + st, false);
+            }
+          };
+          wrapper.addEventListener('scroll', onWrapperScroll);
+
+          const target = resolveHashTarget(window.location.hash);
+          if (target) {
+            requestAnimationFrame(() => scrollToTarget(target, false));
+          }
+
+          return () => {
+            wrapper.removeEventListener('scroll', onWrapperScroll);
+            smoother.kill();
+          };
+        });
+
+        refreshTriggers();
+      }
+
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = (e.target as Element)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+          const url = new URL(a.href, window.location.href);
+          if (
+            url.origin !== window.location.origin ||
+            url.pathname !== window.location.pathname ||
+            url.search !== window.location.search
+          ) {
+            return;
+          }
+          const el = resolveHashTarget(url.hash);
+          if (el) {
+            e.preventDefault();
+            scrollToTarget(el, true);
+          }
+        },
+        { capture: true }
+      );
+
+      document.addEventListener('astro:page-load', () => {
+        setupSmoother();
+        initDarkReveals();
+      });
+      document.addEventListener('astro:before-swap', () => {
+        destroyDarkReveals();
+        mm?.revert();
+        mm = undefined;
+      });
+    </script>
+  </body>
+</html>

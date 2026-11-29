@@ -1,0 +1,361 @@
+---
+import TechStackCard from './TechStackCard.astro';
+import { SKILL_GROUPS } from '../data/portfolio';
+---
+
+<section class="px-site-margin pt-section-high" data-tech-stack="">
+  <h2 class="stack__title type-clash-semibold-32 mb-8 text-neutral-900">Tech Stack</h2>
+
+  <!-- Mobile & Tablet sticky-preview + scroll-activated rows (< 1024px) -->
+  <div class="stack-m lg:hidden" data-stack-mobile="">
+    <div class="stack-m__frame" data-stack-m-frame="">
+      <div class="stack-m__stage relative min-w-0 w-full">
+        {
+          SKILL_GROUPS.map((grp, idx) => (
+            <TechStackCard
+              class="w-full min-w-0"
+              compact={true}
+              dataAttr="mobile"
+              group={grp}
+              style={`position:${idx === 0 ? 'relative' : 'absolute'};top:0;left:0;right:0;opacity:${idx === 0 ? 1 : 0};z-index:${idx === 0 ? 2 : 0};pointer-events:${idx === 0 ? 'auto' : 'none'};`}
+              total={SKILL_GROUPS.length}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="stack-m__list m-0 list-none p-0">
+      {
+        SKILL_GROUPS.map((grp, idx) => (
+          <li data-stack-m-row="">
+            <button
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`stack-m__row w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${idx === 0 ? 'is-active' : ''}`}
+              data-stack-index={grp.index}
+              data-stack-m-button=""
+              type="button"
+            >
+              {grp.shortLabel}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Desktop pointer-tracked list + vertically offset noise-dissolve stack card preview (>= 1024px) -->
+  <div class="grid grid-cols-12 gap-gutter mx-auto max-w-none items-stretch max-lg:hidden">
+    <ul class="col-span-6 m-0 list-none p-0 flex flex-col justify-between">
+      {
+        SKILL_GROUPS.map((grp, idx) => (
+          <li class="py-2.5 xl:py-3" data-stack-row="">
+            <button
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`stack-desktop-btn w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${idx === 0 ? 'text-neutral-500' : 'text-neutral-900'}`}
+              data-stack-button=""
+              data-stack-index={grp.index}
+              type="button"
+            >
+              {grp.shortLabel}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="relative col-span-6 min-w-0 min-h-[24rem]">
+      {
+        SKILL_GROUPS.map((grp, idx) => {
+          const pct = Math.round((idx / Math.max(1, SKILL_GROUPS.length - 1)) * 100);
+          return (
+            <TechStackCard
+              class="pointer-events-none absolute left-0 w-full select-none"
+              dataAttr="desktop"
+              group={grp}
+              style={`top:${pct}%;transform:translateY(-${pct}%);visibility:${idx === 0 ? 'visible' : 'hidden'};`}
+              total={SKILL_GROUPS.length}
+            />
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack-m {
+    --stack-m-offset: calc(var(--spacing-site-margin) + 2.5rem + 0.75rem);
+  }
+
+  .stack-m__frame {
+    z-index: 1;
+    margin-top: calc(-1 * var(--stack-m-offset));
+    padding-top: var(--stack-m-offset);
+    background-color: var(--color-neutral-100);
+    padding-bottom: 0.85rem;
+    position: sticky;
+    top: 0;
+  }
+
+  .stack-m__frame:after {
+    content: '';
+    inset-inline: 0;
+    background: linear-gradient(var(--color-neutral-100), color-mix(in srgb, var(--color-neutral-100) 0%, transparent));
+    pointer-events: none;
+    height: 1.5rem;
+    position: absolute;
+    top: 100%;
+  }
+
+  @media (height <= 30rem) {
+    .stack-m__stage {
+      max-height: 46svh;
+      overflow-y: auto;
+    }
+  }
+
+  .stack__title {
+    z-index: 2;
+    position: relative;
+  }
+
+  .stack-m__row {
+    font-family: var(--font-clash);
+    font-size: clamp(1.75rem, 8.8vw, var(--text-fluid-3xl));
+    color: color-mix(in srgb, var(--color-neutral-900) 22%, transparent);
+    padding-block: 0.14em;
+    font-weight: 580;
+    line-height: 1.04;
+    transition: color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+  }
+
+  .stack-m__row.is-active {
+    color: var(--color-neutral-900);
+    transform: translate(0.12em);
+  }
+
+  .stack-desktop-btn {
+    font-family: var(--font-clash);
+    font-size: clamp(1.75rem, 3.8vw, var(--text-fluid-3xl));
+    font-weight: 600;
+    line-height: 1.04;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-m__row {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { NoiseDissolveController } from '../scripts/noise';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let mm: gsap.MatchMedia | undefined;
+  const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function initMobile(section: HTMLElement) {
+    const root = section.querySelector<HTMLElement>('[data-stack-mobile]');
+    const frame = root?.querySelector<HTMLElement>('[data-stack-m-frame]');
+    if (!root || !frame) return;
+
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-stack-m-row]'));
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stack-m-button]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-stack-m-card]'));
+    const reduced = isReduced();
+    let active = 0;
+
+    const select = (idx: number, instant = false) => {
+      if (idx === active && !instant) return;
+      const prevCard = cards[active];
+      const nextCard = cards[idx];
+      active = idx;
+
+      buttons.forEach((b, i) => {
+        const on = i === idx;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (!nextCard) return;
+
+      const dur = reduced || instant ? 0 : 0.35;
+      gsap.killTweensOf(cards);
+      cards.forEach((c) => {
+        const isNext = c === nextCard;
+        c.style.position = isNext ? 'relative' : 'absolute';
+        c.style.zIndex = isNext ? '2' : c === prevCard ? '1' : '0';
+        c.style.pointerEvents = isNext ? 'auto' : 'none';
+      });
+      gsap.fromTo(nextCard, { opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1, duration: dur, ease: 'power3.out' });
+      cards.forEach((c) => {
+        if (c !== nextCard) {
+          gsap.to(c, {
+            opacity: 0,
+            duration: dur * 0.6,
+            delay: c === prevCard ? dur * 0.25 : 0,
+            ease: 'power1.out',
+          });
+        }
+      });
+    };
+
+    let triggers: ScrollTrigger[] = [];
+    const updateFromScroll = (instant = false) => {
+      const y = triggers[0]?.scroll() ?? 0;
+      const idx = triggers.filter((st) => y >= st.start).length;
+      select(idx, instant);
+    };
+
+    triggers = rows.slice(1).map((row) =>
+      ScrollTrigger.create({
+        trigger: row,
+        start: 'center 65%',
+        onToggle: () => updateFromScroll(),
+        onRefresh: () => updateFromScroll(),
+      })
+    );
+
+    const pinSt = isFinePointer()
+      ? ScrollTrigger.create({
+          trigger: frame,
+          start: 'top top',
+          endTrigger: root,
+          end: () => `bottom top+=${frame.offsetHeight}`,
+          pin: true,
+          pinSpacing: false,
+        })
+      : undefined;
+
+    const onClick = (e: Event) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      select(Number(btn.dataset.stackIndex));
+    };
+    buttons.forEach((b) => b.addEventListener('click', onClick));
+    updateFromScroll(true);
+
+    return () => {
+      triggers.forEach((t) => t.kill());
+      pinSt?.kill();
+      buttons.forEach((b) => b.removeEventListener('click', onClick));
+      gsap.killTweensOf(cards);
+      cards.forEach((c, i) => {
+        c.style.position = i === 0 ? 'relative' : 'absolute';
+        c.style.zIndex = i === 0 ? '2' : '0';
+        c.style.pointerEvents = i === 0 ? 'auto' : 'none';
+        c.style.transform = '';
+        c.style.opacity = i === 0 ? '1' : '0';
+      });
+      buttons.forEach((b, i) => {
+        b.classList.toggle('is-active', i === 0);
+        b.setAttribute('aria-pressed', String(i === 0));
+      });
+    };
+  }
+
+  function initTechStack() {
+    mm?.revert();
+    const section = document.querySelector<HTMLElement>('[data-tech-stack]');
+    if (!section) return;
+
+    const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-stack-row]'));
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-stack-button]'));
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-stack-card]'));
+
+    mm = gsap.matchMedia();
+    mm.add('(max-width: 1023.98px)', () => initMobile(section));
+    mm.add('(min-width: 1024px)', () => {
+      let current = 0;
+      let lastY: number | null = null;
+      const dur = isReduced() ? 0 : 0.14;
+      const activeColor = '#5b5b5b';
+      const baseColor = '#252525';
+
+      const ctrls = cards.map(
+        (card) =>
+          new NoiseDissolveController(card, {
+            variant: 'static',
+            grain: 0.5,
+            tone: 0.25,
+            boil: 14,
+            scatter: 3,
+            outDuration: 320,
+            inDuration: 480,
+          })
+      );
+
+      cards.forEach((card, idx) => {
+        card.style.opacity = '';
+        card.style.visibility = idx === 0 ? 'visible' : 'hidden';
+        if (idx !== 0) ctrls[idx].conceal();
+      });
+      gsap.set(buttons, { color: (i) => (i === 0 ? activeColor : baseColor), x: (i) => (i === 0 ? 4 : 0) });
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'));
+
+      const select = (idx: number) => {
+        if (idx === current) return;
+        ctrls[current]?.hide();
+        ctrls[idx]?.show();
+        current = idx;
+        gsap.to(buttons, {
+          color: (i) => (i === idx ? activeColor : baseColor),
+          x: (i) => (i === idx ? 4 : 0),
+          duration: dur,
+          ease: 'power2.out',
+          overwrite: true,
+        });
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      };
+
+      const checkPointer = () => {
+        if (lastY === null) return;
+        const idx = rows.findIndex((r) => {
+          const rect = r.getBoundingClientRect();
+          return lastY! >= rect.top && lastY! < rect.bottom;
+        });
+        if (idx !== -1) select(idx);
+      };
+
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType !== 'touch') {
+          lastY = e.clientY;
+          checkPointer();
+        }
+      };
+
+      const onSelectBtn = (e: Event) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        select(Number(btn.dataset.stackIndex));
+      };
+
+      document.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('scroll', checkPointer, { passive: true });
+      window.addEventListener('resize', checkPointer);
+      buttons.forEach((b) => {
+        b.addEventListener('focus', onSelectBtn);
+        b.addEventListener('click', onSelectBtn);
+      });
+
+      return () => {
+        document.removeEventListener('pointermove', onMove);
+        window.removeEventListener('scroll', checkPointer);
+        window.removeEventListener('resize', checkPointer);
+        buttons.forEach((b) => {
+          b.removeEventListener('focus', onSelectBtn);
+          b.removeEventListener('click', onSelectBtn);
+        });
+        gsap.killTweensOf(buttons);
+        ctrls.forEach((c) => c.destroy());
+      };
+    });
+  }
+
+  document.addEventListener('astro:page-load', initTechStack);
+  document.addEventListener('astro:before-swap', () => mm?.revert());
+</script>

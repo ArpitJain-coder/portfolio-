@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import WriteOnText from '../components/WriteOnText.astro';
+import CredentialsAndHighlights from '../components/CredentialsAndHighlights.astro';
+import TechStack from '../components/TechStack.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import IsotypeSequence from '../components/IsotypeSequence.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { PROFILE } from '../data/portfolio';
+---
+
+<Layout
+  title="Arpit Jain — Aspiring ML / AI Engineer"
+  description="BCA student in AI & Data Science at JECRC University building end-to-end machine learning, NLP, and geospatial systems in Python."
+>
+  <main class="pt-24 sm:pt-32 md:pt-40 text-neutral-900">
+    <HeroSection />
+
+    <section aria-label="Engineering philosophy" class="mt-[10vw] mb-[24vw] px-site-margin sm:mt-[46vw] sm:mb-[8vw]">
+      <div class="grid grid-cols-12 gap-gutter mx-auto max-w-none">
+        <WriteOnText
+          class="max-w-350 pt-[14vw] col-start-2 col-end-11 max-md:col-start-1 max-md:col-end-13"
+          end="top 25%"
+          start="top 65%"
+          text={PROFILE.statementText}
+        />
+      </div>
+    </section>
+
+    <CredentialsAndHighlights />
+    <TechStack />
+    <FeaturedWork />
+    <IsotypeSequence />
+    <FaqSection />
+    <ClosingCta />
+  </main>
+</Layout>

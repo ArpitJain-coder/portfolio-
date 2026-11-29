@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import {
+  PROFILE,
+  SKILL_GROUPS,
+  CERTIFICATIONS,
+  ACHIEVEMENTS,
+} from '../../data/portfolio';
+---
+
+<Layout
+  title="About — Arpit Jain"
+  description="Education, experience, technical skills, certifications, and achievements of Arpit Jain — Aspiring ML / AI Engineer."
+>
+  <main class="pt-24 sm:pt-32 md:pt-40 text-neutral-900">
+    <!-- Hero Intro & Summary -->
+    <section class="px-site-margin pb-section-medium">
+      <div class="grid grid-cols-12 gap-gutter">
+        <div class="col-span-12 lg:col-span-10 lg:col-start-2 grid grid-cols-1 lg:grid-cols-10 gap-gutter items-start">
+          <div class="lg:col-span-6">
+            <p class="type-author-semibold-14 text-neutral-700 mb-4">{PROFILE.role}</p>
+            <h1 class="type-clash-semibold-2xl mb-6">{PROFILE.name}</h1>
+            <p class="type-author-medium-24 mb-8">
+              BCA student in AI and Data Science at JECRC University with hands-on experience building and deploying end-to-end machine learning projects in Python, including a churn prediction model with 87% accuracy and a content-based recommendation system. Skilled in data preprocessing, EDA, feature engineering, model evaluation and web deployment. Seeking an ML, AI or Data Science internship to apply these skills to real-world datasets and products.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <CtaButton href={PROFILE.emailHref} label="Email Arpit" variant="black" size="md" icon={true} />
+              <CtaButton
+                href={PROFILE.linkedin}
+                label="LinkedIn"
+                variant="white"
+                size="md"
+                icon={false}
+                external={true}
+              />
+              <CtaButton
+                href={PROFILE.github}
+                label="GitHub"
+                variant="white"
+                size="md"
+                icon={false}
+                external={true}
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="overflow-hidden rounded-lg bg-neutral-900 aspect-square mb-4">
+              <img
+                alt="Arpit Jain portrait"
+                class="size-full object-cover object-[50%_24%]"
+                height="1024"
+                src="/about/arpit-portrait.webp"
+                srcset="/about/arpit-portrait-600.webp 600w, /about/arpit-portrait.webp 768w"
+                width="768"
+              />
+            </div>
+            <dl class="rounded-lg bg-neutral-900/5 p-6 grid grid-cols-2 gap-4">
+              <div>
+                <dt class="type-author-semibold-14 text-neutral-700">Location</dt>
+                <dd class="type-author-semibold-16 mt-1">{PROFILE.location}</dd>
+              </div>
+              <div>
+                <dt class="type-author-semibold-14 text-neutral-700">Phone</dt>
+                <dd class="type-author-semibold-16 mt-1">
+                  <a class="underline-offset-4 hover:underline" href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+                </dd>
+              </div>
+              <div class="col-span-2">
+                <dt class="type-author-semibold-14 text-neutral-700">Email</dt>
+                <dd class="type-author-semibold-16 mt-1 break-words">
+                  <a class="underline-offset-4 hover:underline" href={PROFILE.emailHref}>{PROFILE.email}</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Section: Experience, Education & Achievements -->
+    <section
+      class="relative isolate px-site-margin py-section-high text-neutral-100"
+      data-dark-reveal=""
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 origin-top bg-neutral-900" data-dark-background=""></div>
+
+      <div class="grid grid-cols-12 gap-gutter">
+        <div class="col-span-12 lg:col-span-10 lg:col-start-2 grid grid-cols-1 lg:grid-cols-10 gap-x-gutter gap-y-14">
+          <!-- Experience & Education -->
+          <div class="lg:col-span-5 flex flex-col gap-12">
+            <div>
+              <h2 class="overflow-hidden type-clash-semibold-32 mb-6" data-dark-item="text">
+                <span class="block" data-reveal-inner="">Experience</span>
+              </h2>
+              <div class="rounded-lg border border-neutral-700 p-6" data-dark-item="">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+                  <h3 class="type-author-semibold-24 text-neutral-100">Google Gemini Campus Ambassador</h3>
+                  <span class="type-author-semibold-14 text-neutral-100/70 shrink-0">Present</span>
+                </div>
+                <p class="type-author-semibold-16 text-neutral-100/75 mb-4">Google · JECRC University, Jaipur</p>
+                <ul class="space-y-2.5 type-author-medium-18 !text-neutral-100/80">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-100" aria-hidden="true"></span>
+                    <span>Represent Google Gemini on campus and show students how to use its AI tools for studying and building projects.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-100" aria-hidden="true"></span>
+                    <span>Run outreach and community activities to get more peers hands-on with AI.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="overflow-hidden type-clash-semibold-32 mb-6" data-dark-item="text">
+                <span class="block" data-reveal-inner="">Education</span>
+              </h2>
+              <div class="rounded-lg border border-neutral-700 p-6" data-dark-item="">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+                  <h3 class="type-author-semibold-24 text-neutral-100">{PROFILE.degree}</h3>
+                  <span class="type-author-semibold-14 text-neutral-100/70 shrink-0">{PROFILE.graduation}</span>
+                </div>
+                <p class="type-author-semibold-16 text-neutral-100/75 mb-4">{PROFILE.university}</p>
+                <p class="type-author-medium-18 !text-neutral-100/80">
+                  <strong class="text-neutral-100">Coursework:</strong> {PROFILE.coursework.join(', ')}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements & Certifications -->
+          <div class="lg:col-span-5 flex flex-col gap-12">
+            <div>
+              <h2 class="overflow-hidden type-clash-semibold-32 mb-6" data-dark-item="text">
+                <span class="block" data-reveal-inner="">Achievements</span>
+              </h2>
+              <ul class="space-y-4" data-dark-item="stagger">
+                {
+                  ACHIEVEMENTS.map((ach) => (
+                    <li class="rounded-lg border border-neutral-700 p-6" data-dark-child="">
+                      <h3 class="type-author-semibold-18 text-neutral-100 mb-2">{ach.title}</h3>
+                      <p class="type-author-medium-18 !text-neutral-100/75">{ach.detail}</p>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="overflow-hidden type-clash-semibold-32 mb-6" data-dark-item="text">
+                <span class="block" data-reveal-inner="">Certifications</span>
+              </h2>
+              <ul class="space-y-3" data-dark-item="stagger">
+                {
+                  CERTIFICATIONS.map((cert) => (
+                    <li
+                      class="rounded-lg border border-neutral-700 px-5 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
+                      data-dark-child=""
+                    >
+                      <span class="type-author-semibold-18 text-neutral-100">{cert.title}</span>
+                      <span class="type-author-semibold-14 text-neutral-100/65 shrink-0">{cert.issuer}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Skills Matrix -->
+    <section class="px-site-margin py-section-high">
+      <div class="grid grid-cols-12 gap-gutter">
+        <div class="col-span-12 lg:col-span-10 lg:col-start-2">
+          <h2 class="type-clash-semibold-32 mb-10">Technical Skills</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            {
+              SKILL_GROUPS.map((group) => (
+                <div class="rounded-lg bg-neutral-900/5 p-6 flex flex-col gap-4">
+                  <h3 class="type-author-semibold-14 text-neutral-700">{group.category}</h3>
+                  <div class="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span class="rounded-sm bg-neutral-100 px-2.5 py-1 type-author-semibold-16 text-neutral-900 shadow-[inset_0_0_0_1px_rgba(37,37,37,0.14)]">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ClosingCta />
+  </main>
+</Layout>

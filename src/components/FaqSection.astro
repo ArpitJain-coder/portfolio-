@@ -1,0 +1,157 @@
+---
+import { FAQS } from '../data/portfolio';
+---
+
+<section
+  aria-label="Frequently asked questions"
+  class="relative isolate min-h-svh px-site-margin text-neutral-100 flex items-center py-section-high"
+  data-dark-reveal=""
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 origin-top bg-neutral-900" data-dark-background=""></div>
+
+  <div class="grid grid-cols-12 gap-gutter mx-auto max-w-none w-full">
+    <div class="col-span-12 grid grid-cols-1 gap-x-gutter gap-y-10 lg:col-span-10 lg:col-start-2 lg:grid-cols-10">
+      <div aria-hidden="true" class="hidden aspect-[3/4] overflow-hidden rounded-lg bg-neutral-900 lg:col-span-4 lg:block" data-dark-item="">
+        <img
+          alt=""
+          class="h-full w-full object-cover"
+          decoding="async"
+          height="2000"
+          loading="lazy"
+          sizes="30vw"
+          src="/faq/faq-desk.webp"
+          srcset="/faq/faq-desk-1000.webp 1000w, /faq/faq-desk.webp 1500w"
+          width="1500"
+        />
+      </div>
+
+      <div class="min-w-0 lg:col-span-6">
+        <h2 class="overflow-hidden type-clash-semibold-32 mb-4" data-dark-item="text">
+          <span class="block" data-reveal-inner="">Frequently asked questions</span>
+        </h2>
+
+        <ul class="space-y-1.5" data-dark-item="stagger" data-faq="">
+          {
+            FAQS.map((item, idx) => (
+              <li
+                class="rounded-lg border border-neutral-700 transition-colors duration-500 ease-in-out motion-reduce:transition-none hover:bg-neutral-100/5 has-[:focus-visible]:bg-neutral-100/5"
+                data-dark-child=""
+                data-faq-item=""
+              >
+                <h3>
+                  <button
+                    aria-controls={`faq-panel-${idx}`}
+                    aria-expanded="false"
+                    class="type-author-semibold-16 flex w-full cursor-pointer items-center justify-between gap-6 px-5 py-3 text-left text-neutral-100 transition-[padding] duration-300 ease-in-out motion-reduce:transition-none aria-expanded:pt-5 aria-expanded:pb-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100"
+                    data-faq-trigger=""
+                    id={`faq-trigger-${idx}`}
+                    type="button"
+                  >
+                    <span>{item.question}</span>
+                    <span aria-hidden="true" class="relative h-2.5 w-2.5 shrink-0">
+                      <span class="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-current"></span>
+                      <span
+                        class="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current transition-transform duration-300 ease-in-out motion-reduce:transition-none"
+                        data-faq-icon-v=""
+                      ></span>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  aria-labelledby={`faq-trigger-${idx}`}
+                  class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none"
+                  data-faq-panel=""
+                  id={`faq-panel-${idx}`}
+                  role="region"
+                >
+                  <div class="overflow-hidden">
+                    <p class="type-author-medium-18 !text-neutral-100/75 max-w-[60ch] px-5 pb-5">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<noscript>
+  <style>
+    [data-faq-panel] {
+      grid-template-rows: 1fr !important;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  function initFaq() {
+    const list = document.querySelector<HTMLElement>('[data-faq]');
+    if (!list || list.dataset.faqReady) return;
+    list.dataset.faqReady = 'true';
+
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-faq-item]'));
+    const parentDark = list.closest('[data-dark-reveal]');
+    let until = 0;
+    let raf = 0;
+
+    const syncTriggers = () => {
+      if (parentDark) {
+        ScrollTrigger.getAll()
+          .filter((st) => st.trigger === parentDark && !st.pin)
+          .forEach((st) => st.refresh());
+        ScrollTrigger.update();
+      }
+    };
+
+    const scheduleRefresh = () => {
+      until = performance.now() + 450;
+      if (raf) return;
+      const tick = () => {
+        syncTriggers();
+        if (performance.now() < until) {
+          raf = requestAnimationFrame(tick);
+          return;
+        }
+        raf = 0;
+        ScrollTrigger.refresh();
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    const setOpen = (item: HTMLElement, open: boolean) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+      const vbar = item.querySelector<HTMLElement>('[data-faq-icon-v]');
+      if (!trigger || !panel) return false;
+      const was = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('grid-rows-[1fr]', open);
+      panel.classList.toggle('grid-rows-[0fr]', !open);
+      vbar?.classList.toggle('rotate-90', open);
+      (panel as any).inert = !open;
+      return was !== open;
+    };
+
+    items.forEach((it) => setOpen(it, false));
+    items.forEach((it) => {
+      const btn = it.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      btn?.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        let changed = false;
+        items.forEach((other) => {
+          if (setOpen(other, other === it && !isOpen)) changed = true;
+        });
+        if (changed) scheduleRefresh();
+      });
+    });
+  }
+
+  initFaq();
+  document.addEventListener('astro:page-load', initFaq);
+</script>

@@ -1,0 +1,78 @@
+---
+import WriteOnText from './WriteOnText.astro';
+import CtaButton from './CtaButton.astro';
+import { PROFILE } from '../data/portfolio';
+---
+
+<section
+  aria-label="Contact"
+  class="relative isolate flex min-h-svh items-center bg-neutral-100 px-site-margin py-section-high overflow-hidden"
+  data-noise-trail=""
+  data-trail-boil="14"
+  data-trail-density="0.6"
+  data-trail-fade="260"
+  data-trail-fps="30"
+  data-trail-grain="0.5"
+  data-trail-grit="0.4"
+  data-trail-opacity="0.55"
+  data-trail-radius="76"
+  data-trail-scatter="8"
+  data-trail-spread="0.05"
+  data-trail-tone="0.5"
+>
+  <div class="grid grid-cols-12 gap-gutter mx-auto max-w-none relative z-1 w-full">
+    <WriteOnText
+      class="col-start-2 col-end-12 w-full max-w-350 justify-self-center text-center max-md:col-start-1 max-md:col-end-13"
+      end="center 45%"
+      start="top 85%"
+      text={PROFILE.closingStatement}
+    >
+      <div class="mt-10 md:mt-14 flex flex-wrap justify-center gap-4" data-write-on-after="">
+        <CtaButton href={PROFILE.emailHref} label="Get in touch" variant="black" size="lg" icon={true} />
+      </div>
+    </WriteOnText>
+  </div>
+</section>
+
+<script>
+  import { NoiseTrailCanvas } from '../scripts/noise';
+
+  let trails: NoiseTrailCanvas[] = [];
+
+  function destroyTrails() {
+    trails.forEach((t) => t.destroy());
+    trails = [];
+  }
+
+  function initTrails() {
+    destroyTrails();
+    if (
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-noise-trail]').forEach((el) => {
+      const ds = el.dataset;
+      trails.push(
+        new NoiseTrailCanvas(el, {
+          grain: Number(ds.trailGrain ?? 0.5),
+          radius: Number(ds.trailRadius ?? 76),
+          spread: Number(ds.trailSpread ?? 0.05),
+          grit: Number(ds.trailGrit ?? 0.4),
+          fade: Number(ds.trailFade ?? 260),
+          density: Number(ds.trailDensity ?? 0.6),
+          opacity: Number(ds.trailOpacity ?? 0.55),
+          tone: Number(ds.trailTone ?? 0.5),
+          scatter: Number(ds.trailScatter ?? 8),
+          boil: Number(ds.trailBoil ?? 14),
+          fps: Number(ds.trailFps ?? 30),
+        })
+      );
+    });
+  }
+
+  document.addEventListener('astro:page-load', initTrails);
+  document.addEventListener('astro:before-swap', destroyTrails);
+</script>

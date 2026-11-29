@@ -1,0 +1,50 @@
+---
+import type { SkillGroupItem } from '../data/portfolio';
+
+interface Props {
+  group: SkillGroupItem;
+  total: number;
+  class?: string;
+  style?: string;
+  compact?: boolean;
+  dataAttr?: 'desktop' | 'mobile';
+}
+
+const { group, total, class: className = '', style, compact = false, dataAttr = 'desktop' } = Astro.props;
+const num = String(group.index + 1).padStart(2, '0');
+const tot = String(total).padStart(2, '0');
+---
+
+<article
+  class={`stack-card min-w-0 max-w-full flex flex-col justify-between rounded-lg border border-neutral-900/12 bg-[#faf8f5] text-neutral-900 shadow-sm ${compact ? 'p-3.5 sm:p-4 gap-2.5' : 'p-5 lg:p-6 gap-4'} ${className}`}
+  data-stack-card={dataAttr === 'desktop' ? '' : undefined}
+  data-stack-m-card={dataAttr === 'mobile' ? '' : undefined}
+  style={style}
+>
+  <div class="min-w-0 flex flex-col gap-1.5">
+    <div class="flex min-w-0 items-baseline justify-between gap-3 border-b border-neutral-900/12 pb-2">
+      <h3 class="type-author-semibold-14 text-neutral-900 truncate">{num} · {group.category}</h3>
+      <span class="type-clash-semibold-14 text-neutral-700 shrink-0">{num} / {tot}</span>
+    </div>
+    <p class={`${compact ? 'text-[0.82rem] leading-snug' : 'type-author-medium-18 !text-[1rem] !leading-snug'} text-neutral-700`}>
+      {group.subtitle}
+    </p>
+  </div>
+
+  <ul class={`min-w-0 flex flex-wrap ${compact ? 'gap-1' : 'gap-1.5 lg:gap-2'}`}>
+    {
+      group.items.map((item) => (
+        <li
+          class={`max-w-full rounded-sm bg-neutral-900/5 text-neutral-900 shadow-[inset_0_0_0_1px_rgba(37,37,37,0.12)] ${compact ? 'px-2 py-0.5 text-[0.72rem] leading-tight font-semibold' : 'px-2.5 py-0.5 text-sm font-semibold'}`}
+        >
+          {item}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="flex min-w-0 items-center justify-between gap-3 border-t border-neutral-900/10 pt-2 text-neutral-700 type-author-semibold-14 !text-[0.7rem]">
+    <span class="min-w-0 truncate">{group.appliedIn}</span>
+    <span class="shrink-0">Arpit Jain</span>
+  </div>
+</article>

@@ -1,0 +1,708 @@
+---
+import CtaButton from './CtaButton.astro';
+import { PROJECTS } from '../data/portfolio';
+
+const slides = [...PROJECTS, ...PROJECTS];
+const copies = [0, 1, 2, 3];
+---
+
+<section class="px-site-margin py-section-high" data-featured-work="">
+  <h2 class="type-clash-semibold-32 mb-8 text-neutral-900">Featured Work</h2>
+
+  <featured-work-slider class="block" data-project-count={PROJECTS.length}>
+    <div class="touch-pan-y overflow-hidden" data-viewport="">
+      <div class="flex gap-gutter select-none" data-track="">
+        {
+          slides.map((proj, slideIdx) => (
+            <div
+              aria-hidden={slideIdx === PROJECTS.length ? undefined : 'true'}
+              class="box-border w-full min-w-0 shrink-0 rounded-lg bg-neutral-900/5 p-4 md:p-7 lg:p-10"
+            >
+              <div class="grid grid-cols-12 gap-gutter mx-auto max-w-none">
+                <div class="relative col-span-7 overflow-hidden rounded-lg max-md:col-span-12" data-project-media="">
+                  <img
+                    alt={proj.alt}
+                    class="block h-auto w-full rounded-lg"
+                    decoding="async"
+                    draggable="false"
+                    height="1000"
+                    src={proj.image}
+                    width="1500"
+                  />
+                  <div class="pointer-events-none absolute inset-0 bg-black opacity-0" data-project-overlay=""></div>
+                  <div
+                    class="pointer-events-none absolute inset-0 flex items-center justify-center"
+                    data-project-animated=""
+                    style="visibility: hidden;"
+                  >
+                    <div class="flex h-3/4 w-3/4 items-center justify-center">
+                      <img
+                        alt=""
+                        class="block max-h-full max-w-full rounded-lg shadow-xl"
+                        decoding="async"
+                        draggable="false"
+                        src={proj.animatedImage}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-5 flex min-w-0 flex-col max-md:col-span-12 max-md:pt-4">
+                  <div class="mb-6 lg:mb-8 flex flex-wrap items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <h3 class="type-author-semibold-32 min-w-0 leading-[1.08]">{proj.shortTitle}</h3>
+                      <p class="type-author-semibold-14 text-neutral-700 mt-1.5">{proj.stack}</p>
+                    </div>
+                    <CtaButton
+                      href={proj.url}
+                      label={proj.ctaLabel}
+                      variant="white"
+                      size="md"
+                      icon={false}
+                      external={true}
+                      dataLiveLink={true}
+                      tabindex={slideIdx === PROJECTS.length ? undefined : -1}
+                      ariaLabel={`${proj.title} ${proj.ctaLabel} (opens in a new tab)`}
+                    />
+                  </div>
+
+                  <div class="flex max-w-[680px] flex-col gap-4">
+                    {proj.summary.map((para) => (
+                      <p class="type-author-medium-18">{para}</p>
+                    ))}
+                  </div>
+
+                  <proof-strip class="block min-w-0 overflow-hidden mt-auto pt-8" data-speed="40">
+                    <ul aria-label={`${proj.title} metrics`} class="flex w-max" data-proof-track="">
+                      {copies.map((copy) =>
+                        proj.metrics.map((m) => (
+                          <li
+                            aria-hidden={copy > 0 ? 'true' : undefined}
+                            class="mr-gutter flex shrink-0 items-center gap-4 rounded-lg bg-neutral-100 p-1.5 pr-5"
+                            data-proof-clone={copy > 0 ? '' : undefined}
+                          >
+                            <span class="flex items-center whitespace-nowrap rounded-lg bg-neutral-700 px-2.5 py-1.5 text-neutral-100 type-clash-semibold-14">
+                              {m.icon === 'workflow' ? (
+                                <span class="inline-flex items-center gap-1.5">
+                                  <svg
+                                    aria-hidden="true"
+                                    class="h-[1lh] w-auto py-[0.02em]"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <rect height="8" rx="1.5" width="8" x="2.5" y="2.5"></rect>
+                                    <rect height="8" rx="1.5" width="8" x="13.5" y="13.5"></rect>
+                                    <path d="M6.5 10.5 V17.5 H13.5 M10.5 6.5 H17.5 V13.5"></path>
+                                  </svg>
+                                  <span>{m.value}</span>
+                                </span>
+                              ) : (
+                                m.value
+                              )}
+                            </span>
+                            <span class="whitespace-nowrap type-author-semibold-16 text-neutral-900">
+                              {m.label}
+                            </span>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </proof-strip>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="-mx-2 mt-2 flex items-center justify-between text-neutral-700 md:hidden" data-slider-nav="">
+      <button
+        aria-label="Previous project"
+        class="flex size-8 cursor-pointer items-center justify-center rounded-sm transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 relative before:absolute before:-inset-1.5"
+        data-slider-previous=""
+        type="button"
+      >
+        <span class="flex -scale-x-100">
+          <svg class="rotate-45" fill="none" height="12" viewBox="0 0 12 12" width="12">
+            <rect fill="currentColor" height="2.05735" width="11.3154"></rect>
+            <rect fill="currentColor" height="2.05735" transform="rotate(90 11.3154 1.02872)" width="10.2867" x="11.3154" y="1.02872"></rect>
+            <rect fill="currentColor" height="2.05291" transform="rotate(135 10.5723 2.18321)" width="12.8716" x="10.5723" y="2.18321"></rect>
+          </svg>
+        </span>
+      </button>
+
+      <button
+        aria-label="Next project"
+        class="flex size-8 cursor-pointer items-center justify-center rounded-sm transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 relative before:absolute before:-inset-1.5"
+        data-slider-next=""
+        type="button"
+      >
+        <span class="flex">
+          <svg class="rotate-45" fill="none" height="12" viewBox="0 0 12 12" width="12">
+            <rect fill="currentColor" height="2.05735" width="11.3154"></rect>
+            <rect fill="currentColor" height="2.05735" transform="rotate(90 11.3154 1.02872)" width="10.2867" x="11.3154" y="1.02872"></rect>
+            <rect fill="currentColor" height="2.05291" transform="rotate(135 10.5723 2.18321)" width="12.8716" x="10.5723" y="2.18321"></rect>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div aria-hidden="true" class="drag-cursor type-author-semibold-16" data-drag-cursor="">
+      <span class="drag-cursor-content">
+        <svg class="drag-cursor-arrow rotate-225" fill="none" height="12" viewBox="0 0 12 12" width="12">
+          <rect fill="currentColor" height="2.05735" width="11.3154"></rect>
+          <rect fill="currentColor" height="2.05735" transform="rotate(90 11.3154 1.02872)" width="10.2867" x="11.3154" y="1.02872"></rect>
+          <rect fill="currentColor" height="2.05291" transform="rotate(135 10.5723 2.18321)" width="12.8716" x="10.5723" y="2.18321"></rect>
+        </svg>
+        Drag
+        <svg class="drag-cursor-arrow rotate-45" fill="none" height="12" viewBox="0 0 12 12" width="12">
+          <rect fill="currentColor" height="2.05735" width="11.3154"></rect>
+          <rect fill="currentColor" height="2.05735" transform="rotate(90 11.3154 1.02872)" width="10.2867" x="11.3154" y="1.02872"></rect>
+          <rect fill="currentColor" height="2.05291" transform="rotate(135 10.5723 2.18321)" width="12.8716" x="10.5723" y="2.18321"></rect>
+        </svg>
+      </span>
+    </div>
+  </featured-work-slider>
+</section>
+
+<style is:global>
+  [data-proof-track] {
+    animation: proof-strip-scroll var(--proof-duration, 40s) linear infinite;
+    will-change: transform;
+  }
+
+  proof-strip[data-paused] [data-proof-track] {
+    animation-play-state: paused;
+  }
+
+  @keyframes proof-strip-scroll {
+    to {
+      transform: translate(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-proof-track] {
+      row-gap: var(--spacing-gutter);
+      flex-wrap: wrap;
+      width: auto;
+      animation: none;
+    }
+
+    [data-proof-clone] {
+      display: none;
+    }
+  }
+
+  [data-track] {
+    will-change: transform;
+  }
+
+  [data-project-overlay] {
+    will-change: opacity;
+  }
+
+  [data-project-animated] {
+    will-change: transform;
+  }
+
+  .drag-cursor {
+    z-index: 50;
+    aspect-ratio: 1;
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-900);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-900) 20%, transparent);
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    place-items: center;
+    padding: 16px;
+    display: grid;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  .drag-cursor-content {
+    align-items: center;
+    gap: 6px;
+    display: flex;
+  }
+
+  .drag-cursor .drag-cursor-arrow {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  class ProofStrip extends HTMLElement {
+    static observedAttributes = ['data-speed'];
+    track: HTMLElement | null = null;
+    ro?: ResizeObserver;
+    io?: IntersectionObserver;
+
+    connectedCallback() {
+      this.track = this.querySelector('[data-proof-track]');
+      if (!this.track || this.ro) return;
+      this.ro = new ResizeObserver(() => this.update());
+      this.ro.observe(this.track);
+      this.io = new IntersectionObserver(([entry]) => {
+        this.toggleAttribute('data-paused', !entry.isIntersecting);
+      });
+      this.io.observe(this);
+      this.update();
+    }
+
+    attributeChangedCallback() {
+      this.update();
+    }
+
+    disconnectedCallback() {
+      this.ro?.disconnect();
+      this.io?.disconnect();
+      this.ro = undefined;
+      this.io = undefined;
+    }
+
+    update() {
+      if (!this.track) return;
+      const speed = Number(this.dataset.speed) || 40;
+      const half = this.track.scrollWidth / 2;
+      if (half) this.style.setProperty('--proof-duration', `${(half / speed).toFixed(2)}s`);
+    }
+  }
+
+  customElements.get('proof-strip') || customElements.define('proof-strip', ProofStrip);
+
+  class FeaturedWorkSlider extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      const viewport = this.querySelector<HTMLElement>('[data-viewport]');
+      const track = this.querySelector<HTMLElement>('[data-track]');
+      const count = Number(this.dataset.projectCount);
+      if (!viewport || !track || !count) return;
+
+      const ac = new AbortController();
+      const { signal } = ac;
+      const cursor = this.querySelector<HTMLElement>('[data-drag-cursor]');
+      if (cursor) document.body.appendChild(cursor);
+
+      const state = { x: 0 };
+      const slides = Array.from(track.children).map((el, index) => ({
+        slide: el as HTMLElement,
+        index,
+        logicalIndex: null as number | null,
+        overlay: el.querySelector<HTMLElement>('[data-project-overlay]'),
+        animated: el.querySelector<HTMLElement>('[data-project-animated]'),
+        links: Array.from(el.querySelectorAll<HTMLElement>('[data-live-link]')),
+        ariaHidden: el.getAttribute('aria-hidden'),
+        painted: { opacity: '', transform: '', visibility: '' },
+      }));
+
+      type AnimItem = {
+        darkness: number;
+        reveal: number;
+        direction: number;
+        axis: 'x' | 'y';
+        timeline?: gsap.core.Timeline;
+      };
+      const anims = new Map<number, AnimItem>();
+
+      let slideW = 0;
+      let cycleW = 0;
+      let activeLogical = 0;
+      let pointerId: number | null = null;
+      let startClientX = 0;
+      let lastClientX = 0;
+      let startTrackX = 0;
+      let startLogical = 0;
+      let initialRender = true;
+      let entered = false;
+      let dirty = false;
+
+      const paint = () => {
+        dirty = false;
+        slides.forEach((s) => {
+          if (!s.overlay || !s.animated) return;
+          const item = s.logicalIndex === null ? undefined : anims.get(s.logicalIndex);
+          const offset = item ? item.direction * 110 * (1 - item.reveal) : 110;
+          const op = String(item ? item.darkness * 0.55 : 0);
+          const tr = item?.axis === 'y' ? `translate3d(0, ${offset}%, 0)` : `translate3d(${offset}%, 0, 0)`;
+          const vis = item && item.reveal > 0 ? 'visible' : 'hidden';
+
+          if (s.painted.opacity !== op) {
+            s.overlay.style.opacity = op;
+            s.painted.opacity = op;
+          }
+          if (s.painted.transform !== tr) {
+            s.animated.style.transform = tr;
+            s.painted.transform = tr;
+          }
+          if (s.painted.visibility !== vis) {
+            s.animated.style.visibility = vis;
+            s.painted.visibility = vis;
+          }
+        });
+      };
+
+      const markDirty = () => {
+        dirty = true;
+      };
+      const onTick = () => {
+        if (dirty) paint();
+      };
+      gsap.ticker.add(onTick);
+
+      const playItem = (item: AnimItem) => {
+        item.timeline = gsap
+          .timeline({ onUpdate: markDirty })
+          .to(item, { darkness: 1, duration: 0.5, ease: 'power2.out' }, 0)
+          .to(item, { reveal: 1, duration: 0.7, ease: 'power3.out' }, 0.28);
+      };
+
+      const updateTrack = () => {
+        if (!slideW || !cycleW) return;
+        const wrapped = gsap.utils.wrap(-cycleW / 2, cycleW / 2, state.x) - cycleW;
+        track.style.transform = `translate3d(${wrapped}px, 0, 0)`;
+        const baseLogical = Math.round((wrapped - state.x) / slideW);
+        const keep = new Set<number>();
+        const queue: AnimItem[] = [];
+
+        slides.forEach((s) => {
+          const rel = (s.index * slideW + wrapped) / slideW;
+          const near = Math.abs(rel) < 0.99999;
+          const hidden = Math.abs(rel) < 0.5 ? 'false' : 'true';
+          if (s.ariaHidden !== hidden) {
+            s.slide.setAttribute('aria-hidden', hidden);
+            s.ariaHidden = hidden;
+            s.links.forEach((lk) => {
+              if (hidden === 'true') lk.setAttribute('tabindex', '-1');
+              else lk.removeAttribute('tabindex');
+            });
+          }
+          if (!near) {
+            s.logicalIndex = null;
+            return;
+          }
+          const logical = s.index + baseLogical;
+          s.logicalIndex = logical;
+          keep.add(logical);
+          if (anims.has(logical)) return;
+
+          const isFirst = initialRender && logical === 0;
+          const item: AnimItem = {
+            darkness: 0,
+            reveal: 0,
+            direction: isFirst ? 1 : rel < 0 ? -1 : 1,
+            axis: isFirst ? 'y' : 'x',
+          };
+          anims.set(logical, item);
+          if (!isFirst || entered) queue.push(item);
+        });
+
+        anims.forEach((item, key) => {
+          if (!keep.has(key)) {
+            item.timeline?.kill();
+            anims.delete(key);
+          }
+        });
+
+        initialRender = false;
+        paint();
+        queue.forEach(playItem);
+      };
+
+      const snapTo = (logical: number) => {
+        activeLogical = logical;
+        gsap.killTweensOf(state);
+        const dest = -logical * slideW;
+        if (Math.abs(state.x - dest) < 0.5) {
+          state.x = dest;
+          updateTrack();
+          return;
+        }
+        gsap.to(state, {
+          x: dest,
+          duration: 0.7,
+          ease: 'power3.out',
+          overwrite: true,
+          onUpdate: updateTrack,
+        });
+      };
+
+      const measure = () => {
+        const w = viewport.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const nextW = w ? w + gap : 0;
+        if (!nextW || nextW === slideW) return;
+        const had = slideW > 0;
+        const ratio = had ? state.x / slideW : 0;
+        gsap.killTweensOf(state);
+        slideW = nextW;
+        cycleW = slideW * count;
+        state.x = ratio * slideW;
+        if (pointerId !== null) {
+          startTrackX = state.x;
+          startClientX = lastClientX;
+          startLogical = activeLogical;
+        }
+        updateTrack();
+        if (had && pointerId === null) snapTo(activeLogical);
+      };
+
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const qx = cursor ? gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3.out' }) : undefined;
+      const qy = cursor ? gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3.out' }) : undefined;
+
+      let cx = 0;
+      let cy = 0;
+      let hasPointer = false;
+      let cursorVis = false;
+      let overLink = false;
+
+      if (cursor) {
+        gsap.set(cursor, { xPercent: -100, yPercent: -50, scale: 0.6, transformOrigin: 'right center' });
+      }
+
+      const moveCursor = (snap: boolean) => {
+        if (!qx || !qy) return;
+        const tx = cx - 16;
+        const ty = cy;
+        if (snap || reduced.matches) {
+          qx(tx, tx);
+          qy(ty, ty);
+        } else {
+          qx(tx);
+          qy(ty);
+        }
+      };
+
+      const showCursor = (show: boolean) => {
+        if (!cursor || show === cursorVis) return;
+        cursorVis = show;
+        if (show) moveCursor(true);
+        gsap.to(cursor, {
+          autoAlpha: show ? 1 : 0,
+          scale: show ? 1 : 0.6,
+          duration: reduced.matches ? 0 : show ? 0.3 : 0.2,
+          ease: show ? 'power3.out' : 'power2.out',
+          overwrite: 'auto',
+        });
+      };
+
+      const pressCursor = (pressed: boolean) => {
+        if (cursor && cursorVis) {
+          gsap.to(cursor, {
+            scale: pressed ? 0.85 : 1,
+            duration: reduced.matches ? 0 : 0.2,
+            ease: 'power2.out',
+            overwrite: 'auto',
+          });
+        }
+      };
+
+      const evalCursor = () => {
+        if (!hasPointer || !fine.matches) {
+          showCursor(false);
+          return;
+        }
+        const rect = viewport.getBoundingClientRect();
+        const inside = cx >= rect.left && cx <= rect.right && cy >= rect.top && cy <= rect.bottom;
+        showCursor(pointerId !== null || (inside && !overLink));
+      };
+
+      let inView = false;
+      let moved = false;
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch') {
+            hasPointer = false;
+            evalCursor();
+            return;
+          }
+          cx = e.clientX;
+          cy = e.clientY;
+          hasPointer = true;
+          moved = true;
+          overLink = !!(e.target instanceof Element && e.target.closest('[data-live-link]'));
+          if (cursorVis) moveCursor(false);
+        },
+        { passive: true, signal }
+      );
+
+      const cursorTick = () => {
+        if (!inView && !cursorVis) {
+          moved = false;
+          return;
+        }
+        if (hasPointer || cursorVis || moved) evalCursor();
+        moved = false;
+      };
+      gsap.ticker.add(cursorTick);
+
+      let decoded = false;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView && !decoded) {
+            decoded = true;
+            const seen = new Set<string>();
+            track.querySelectorAll('img').forEach((im) => {
+              const s = im.currentSrc || im.src;
+              if (!seen.has(s)) {
+                seen.add(s);
+                im.decode().catch(() => {});
+              }
+            });
+          } else if (!inView) {
+            evalCursor();
+          }
+        },
+        { rootMargin: '100% 0px' }
+      );
+      io.observe(viewport);
+
+      document.addEventListener(
+        'pointerout',
+        (e) => {
+          if (!e.relatedTarget) {
+            hasPointer = false;
+            evalCursor();
+          }
+        },
+        { signal }
+      );
+      window.addEventListener(
+        'blur',
+        () => {
+          hasPointer = false;
+          evalCursor();
+        },
+        { signal }
+      );
+
+      viewport.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (!e.isPrimary || e.button !== 0 || pointerId !== null || !slideW) return;
+          if (e.target instanceof Element && e.target.closest('a[href]')) return;
+          gsap.killTweensOf(state);
+          pointerId = e.pointerId;
+          startClientX = e.clientX;
+          lastClientX = e.clientX;
+          startTrackX = state.x;
+          startLogical = activeLogical;
+          viewport.setPointerCapture(e.pointerId);
+          pressCursor(true);
+        },
+        { signal }
+      );
+
+      viewport.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerId !== pointerId) return;
+          lastClientX = e.clientX;
+          state.x = startTrackX + e.clientX - startClientX;
+          updateTrack();
+        },
+        { signal }
+      );
+
+      const endDrag = (e: PointerEvent) => {
+        if (e.pointerId !== pointerId) return;
+        const cancel = e.type !== 'pointerup';
+        const dx = e.clientX - startClientX;
+        if (!cancel) {
+          state.x = startTrackX + dx;
+          updateTrack();
+        }
+        pointerId = null;
+        pressCursor(false);
+        evalCursor();
+        if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+        if (cancel || Math.abs(dx) < 18) {
+          snapTo(startLogical);
+          return;
+        }
+        const dir = dx < 0 ? 1 : -1;
+        const steps = Math.max(1, Math.round(Math.abs(dx) / slideW));
+        const base = -startTrackX / slideW;
+        let next = dir > 0 ? Math.floor(base + 1e-6) + steps : Math.ceil(base - 1e-6) - steps;
+        if (Math.sign(startLogical - base) === dir) {
+          next = dir > 0 ? Math.max(next, startLogical + steps) : Math.min(next, startLogical - steps);
+        }
+        snapTo(next);
+      };
+
+      viewport.addEventListener('pointerup', endDrag, { signal });
+      viewport.addEventListener('pointercancel', endDrag, { signal });
+      viewport.addEventListener('lostpointercapture', endDrag, { signal });
+
+      this.querySelector('[data-slider-previous]')?.addEventListener('click', () => snapTo(activeLogical - 1), { signal });
+      this.querySelector('[data-slider-next]')?.addEventListener('click', () => snapTo(activeLogical + 1), { signal });
+
+      const ro = new ResizeObserver(measure);
+      measure();
+      ro.observe(viewport);
+
+      const firstMedia = track.children[count]?.querySelector<HTMLElement>('[data-project-media]');
+      const enterSt = firstMedia
+        ? ScrollTrigger.create({
+            trigger: firstMedia,
+            start: 'top 55%',
+            once: true,
+            onEnter: () => {
+              entered = true;
+              const item = anims.get(0);
+              if (item?.axis === 'y' && !item.timeline) playItem(item);
+            },
+          })
+        : undefined;
+
+      this.cleanup = () => {
+        ac.abort();
+        ro.disconnect();
+        enterSt?.kill();
+        gsap.killTweensOf(state);
+        gsap.ticker.remove(cursorTick);
+        gsap.ticker.remove(onTick);
+        io.disconnect();
+        if (cursor) {
+          gsap.killTweensOf(cursor);
+          gsap.set(cursor, { autoAlpha: 0 });
+          this.appendChild(cursor);
+        }
+        anims.forEach((it) => it.timeline?.kill());
+        anims.clear();
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  customElements.get('featured-work-slider') || customElements.define('featured-work-slider', FeaturedWorkSlider);
+</script>

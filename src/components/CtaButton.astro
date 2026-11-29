@@ -1,0 +1,336 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  variant?: 'black' | 'white';
+  size?: 'md' | 'lg';
+  icon?: boolean;
+  external?: boolean;
+  isButton?: boolean;
+  ariaLabel?: string;
+  ariaControls?: string;
+  ariaExpanded?: string;
+  dataMenuToggle?: boolean;
+  dataLabelClosed?: string;
+  dataLabelOpen?: string;
+  dataLiveLink?: boolean;
+  tabindex?: string | number;
+  class?: string;
+  style?: string;
+}
+
+const {
+  href = '#',
+  label,
+  variant = 'black',
+  size = 'md',
+  icon = false,
+  external = false,
+  isButton = false,
+  ariaLabel,
+  ariaControls,
+  ariaExpanded,
+  dataMenuToggle = false,
+  dataLabelClosed,
+  dataLabelOpen,
+  dataLiveLink = false,
+  tabindex,
+  class: className = '',
+  style,
+} = Astro.props;
+
+const textClass = size === 'lg' ? 'type-author-semibold-18' : 'type-author-semibold-16';
+const arrowPoints =
+  '99.97464788732394,41.169629629629625 99.97464788732394,41.169629629629625 79.97957746478873,28.024768518518517 73.31408450704225,23.643194444444443 73.31408450704225,23.76601851851852 73.31408450704225,23.76601851851852 37.32394366197183,0 37.32394366197183,0 37.32394366197183,0 17.3556338028169,13.127314814814813 59.34507042253521,40.6087962962963 0,40.6087962962963 0,59.25694444444445 59.34507042253521,59.25694444444445 17.3556338028169,86.73842592592592 37.32394366197183,99.86574074074075 37.32394366197183,99.86574074074075 37.32394366197183,99.86574074074075 73.31408450704225,76.09953703703704 73.31408450704225,76.09953703703704 73.31408450704225,76.22268518518518 73.31408450704225,76.22268518518518 99.97464788732394,58.6962962962963 99.97464788732394,58.6962962962963';
+const sparkPoints =
+  '100.0,50.0 82.6,44.6 71.3,39.0 65.6,34.4 61.0,28.7 55.4,17.4 50.0,0.0 44.6,17.4 39.0,28.7 34.4,34.4 28.7,39.0 17.4,44.6 0.0,50.0 17.4,55.4 28.7,61.0 34.4,65.6 39.0,71.3 44.6,82.6 50.0,100.0 55.4,82.6 61.0,71.3 65.6,65.6 71.3,61.0 82.6,55.4';
+---
+
+<swap-cta>
+  {
+    isButton ? (
+      <button
+        type="button"
+        class={`cta-button ${textClass} ${className}`}
+        data-cta-button="true"
+        data-icon={String(icon)}
+        data-size={size}
+        data-variant={variant}
+        aria-label={ariaLabel}
+        aria-controls={ariaControls}
+        aria-expanded={ariaExpanded}
+        data-menu-toggle={dataMenuToggle ? 'true' : undefined}
+        data-label-closed={dataLabelClosed}
+        data-label-open={dataLabelOpen}
+        style={style}
+      >
+        {icon && (
+          <span aria-hidden="true" class="cta-icon">
+            <svg fill="currentColor" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 100">
+              <polygon fill-rule="evenodd" points={sparkPoints} data-arrow-points={arrowPoints} />
+            </svg>
+          </span>
+        )}
+        <span class="cta-label" data-cta-label="">
+          {label}
+        </span>
+      </button>
+    ) : (
+      <a
+        href={href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        aria-label={ariaLabel}
+        class={`cta-button ${textClass} ${className}`}
+        data-cta-button="true"
+        data-icon={String(icon)}
+        data-size={size}
+        data-variant={variant}
+        data-live-link={dataLiveLink ? 'true' : undefined}
+        draggable="false"
+        tabindex={tabindex}
+        style={style}
+      >
+        {icon && (
+          <span aria-hidden="true" class="cta-icon">
+            <svg fill="currentColor" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 100">
+              <polygon fill-rule="evenodd" points={sparkPoints} data-arrow-points={arrowPoints} />
+            </svg>
+          </span>
+        )}
+        <span class="cta-label" data-cta-label="">
+          {label}
+        </span>
+      </a>
+    )
+  }
+</swap-cta>
+
+<style is:global>
+  swap-cta {
+    vertical-align: middle;
+    display: inline-flex;
+  }
+
+  .cta-button {
+    --progress: 0;
+    --label-width: 0px;
+    --cta-icon: 14px;
+    --cta-gap: 8px;
+    --cta-pad-y: 7px;
+    --cta-pad-left: 10px;
+    --cta-pad-right: 14px;
+    --cta-pad-text: 12px;
+    --cta-hover-inset: 11px;
+    --cta-icon-travel: 12px;
+    --cta-radius: var(--radius-sm);
+    grid-template-columns: var(--cta-icon) max-content;
+    justify-content: start;
+    align-items: center;
+    column-gap: var(--cta-gap);
+    padding: var(--cta-pad-y) var(--cta-pad-right) var(--cta-pad-y) var(--cta-pad-left);
+    border-radius: var(--cta-radius);
+    white-space: nowrap;
+    cursor: pointer;
+    border: 0;
+    text-decoration: none;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    display: inline-grid;
+  }
+
+  .cta-button[data-size='lg'] {
+    --cta-icon: 20px;
+    --cta-gap: 10px;
+    --cta-pad-y: 12px;
+    --cta-pad-left: 16px;
+    --cta-pad-right: 21px;
+    --cta-pad-text: 20px;
+    --cta-hover-inset: 17px;
+    --cta-icon-travel: 16px;
+    --cta-radius: var(--radius-lg);
+  }
+
+  @media (width <= 47.99rem) {
+    .cta-button[data-size='lg'] {
+      --cta-icon: 17px;
+      --cta-gap: 9px;
+      --cta-pad-y: 10px;
+      --cta-pad-left: 13px;
+      --cta-pad-right: 17px;
+      --cta-pad-text: 17px;
+      --cta-hover-inset: 14px;
+      --cta-icon-travel: 14px;
+    }
+  }
+
+  .cta-button[data-variant='black'] {
+    background-color: var(--color-neutral-900);
+    color: var(--color-neutral-200);
+  }
+
+  .cta-button[data-variant='black']:not(:disabled):is(:hover, :focus-visible) {
+    background-color: var(--color-neutral-700);
+  }
+
+  .cta-button[data-variant='white'] {
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-900);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-900) 20%, transparent);
+  }
+
+  .cta-button[data-variant='white']:not(:disabled):is(:hover, :focus-visible) {
+    background-color: var(--color-neutral-200);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-900) 35%, transparent);
+  }
+
+  .cta-button[data-icon='false'] {
+    padding: var(--cta-pad-y) var(--cta-pad-text);
+    grid-template-columns: max-content;
+    column-gap: 0;
+  }
+
+  .cta-button:focus-visible {
+    outline: 2px solid var(--color-neutral-700);
+    outline-offset: 4px;
+  }
+
+  .cta-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .cta-icon {
+    width: var(--cta-icon);
+    height: var(--cta-icon);
+    pointer-events: none;
+    transform: translateX(calc(var(--progress) * (var(--label-width) + var(--cta-icon-travel))));
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+  }
+
+  .cta-icon svg {
+    width: calc(var(--cta-icon) * (1 - 5 / 14 * var(--progress)));
+    height: calc(var(--cta-icon) * (1 - 2 / 14 * var(--progress)));
+    flex: none;
+    display: block;
+    overflow: visible;
+  }
+
+  .cta-label {
+    display: block;
+  }
+
+  .cta-button[data-icon='true'] .cta-label {
+    transform: translateX(
+      calc((var(--cta-hover-inset) - var(--cta-pad-left) - var(--cta-icon) - var(--cta-gap)) * var(--progress))
+    );
+  }
+
+  .cta-button[data-variant='white'][data-icon='false'] {
+    transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-button,
+    .cta-button[data-variant='white'][data-icon='false'] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  class SwapCta extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      const btn = this.querySelector<HTMLElement>('[data-cta-button]');
+      const label = this.querySelector<HTMLElement>('[data-cta-label]');
+      const poly = this.querySelector<SVGPolygonElement>('polygon');
+      if (!btn || !label || !poly) return;
+
+      const arrowPoints = poly.getAttribute('data-arrow-points');
+      const basePoints = poly.getAttribute('points');
+      if (!arrowPoints || !basePoints) return;
+
+      const ac = new AbortController();
+      const { signal } = ac;
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let hovered = false;
+      let focused = false;
+
+      const updateWidth = () => {
+        btn.style.setProperty('--label-width', `${label.getBoundingClientRect().width}px`);
+      };
+      updateWidth();
+      const ro = new ResizeObserver(updateWidth);
+      ro.observe(label);
+
+      const tl = gsap.timeline({ paused: true, defaults: { duration: 0.6, ease: 'power3.inOut' } });
+      tl.to(btn, { '--progress': 1 }, 0).to(poly, { attr: { points: arrowPoints } }, 0);
+
+      const sync = () => {
+        const active = !btn.matches(':disabled') && (hovered || focused);
+        if (mq.matches) {
+          tl.progress(active ? 1 : 0).pause();
+          return;
+        }
+        active ? tl.play() : tl.reverse();
+      };
+
+      btn.addEventListener(
+        'pointerenter',
+        (e) => {
+          if (e.pointerType !== 'touch') {
+            hovered = true;
+            sync();
+          }
+        },
+        { signal }
+      );
+      const leave = () => {
+        hovered = false;
+        sync();
+      };
+      btn.addEventListener('pointerleave', leave, { signal });
+      btn.addEventListener('pointercancel', leave, { signal });
+      btn.addEventListener(
+        'focus',
+        () => {
+          focused = btn.matches(':focus-visible');
+          sync();
+        },
+        { signal }
+      );
+      btn.addEventListener(
+        'blur',
+        () => {
+          focused = false;
+          sync();
+        },
+        { signal }
+      );
+      mq.addEventListener('change', sync, { signal });
+
+      this.cleanup = () => {
+        ac.abort();
+        ro.disconnect();
+        tl.kill();
+        btn.style.removeProperty('--progress');
+        btn.style.removeProperty('--label-width');
+        poly.setAttribute('points', basePoints);
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  customElements.get('swap-cta') || customElements.define('swap-cta', SwapCta);
+</script>

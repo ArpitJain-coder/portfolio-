@@ -1,0 +1,179 @@
+---
+interface Props {
+  text: string;
+  start?: string;
+  end?: string;
+  class?: string;
+  ghostOpacity?: number;
+}
+
+const {
+  text,
+  start = 'top 65%',
+  end = 'top 25%',
+  class: className = '',
+  ghostOpacity = 0.3,
+} = Astro.props;
+---
+
+<div
+  class={`write-on ${className}`}
+  data-end={end}
+  data-start={start}
+  data-write-on=""
+  style={`--ghost-opacity:${ghostOpacity};`}
+>
+  <div class="write-on__lines">
+    <p
+      aria-hidden="true"
+      class="write-on__ghost type-clash-semibold-2xl"
+      data-amount="0.45"
+      data-boil="12"
+      data-grain="1"
+      data-ripple="2.5"
+      data-ripple-size="90"
+      data-scatter="7"
+      data-tone="0.5"
+      data-write-on-ghost=""
+    >
+      {text}
+    </p>
+    <p class="write-on__text type-clash-semibold-2xl" data-write-on-text="">
+      {text}
+    </p>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .write-on__lines {
+    display: grid;
+  }
+
+  .write-on__lines > p {
+    grid-area: 1 / 1;
+  }
+
+  .write-on__ghost {
+    opacity: 0;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .write-on[data-active] .write-on__ghost {
+    opacity: var(--ghost-opacity);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+  import { NoiseFilterEffect } from '../scripts/noise';
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const cleanups: Array<() => void> = [];
+
+  function cleanupWriteOn() {
+    while (cleanups.length) {
+      cleanups.pop()?.();
+    }
+  }
+
+  function initWriteOn() {
+    cleanupWriteOn();
+    const els = document.querySelectorAll<HTMLElement>('[data-write-on]');
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    els.forEach((root) => {
+      const textEl = root.querySelector<HTMLElement>('[data-write-on-text]');
+      const ghostEl = root.querySelector<HTMLElement>('[data-write-on-ghost]');
+      if (!textEl || !ghostEl) return;
+
+      const splitText = SplitText.create(textEl, { type: 'words' });
+      const splitGhost = SplitText.create(ghostEl, { type: 'words' });
+      const words = splitText.words;
+      const ghostWords = splitGhost.words;
+      if (!words.length || !ghostWords.length) {
+        splitText.revert();
+        splitGhost.revert();
+        return;
+      }
+
+      const afterEls = Array.from(root.querySelectorAll<HTMLElement>('[data-write-on-after]'));
+      root.setAttribute('data-active', '');
+
+      const noise = new NoiseFilterEffect(ghostEl, () => ({
+        grain: Number(ghostEl.dataset.grain ?? 1),
+        amount: Number(ghostEl.dataset.amount ?? 0.45),
+        tone: Number(ghostEl.dataset.tone ?? 0.5),
+        scatter: Number(ghostEl.dataset.scatter ?? 7),
+        ripple: Number(ghostEl.dataset.ripple ?? 2.5),
+        rippleSize: Number(ghostEl.dataset.rippleSize ?? 90),
+        boil: Number(ghostEl.dataset.boil ?? 12),
+      }));
+      noise.start();
+
+      gsap.set(words, { opacity: 0 });
+      if (afterEls.length) gsap.set(afterEls, { autoAlpha: 0, y: 16 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: root.dataset.start || 'top 65%',
+          end: root.dataset.end || 'top 25%',
+          scrub: true,
+          onUpdate: (self) => {
+            if (self.progress >= 1) noise.pause();
+            else noise.resume();
+          },
+        },
+      });
+
+      const step = 1 / words.length;
+      words.forEach((w, idx) => {
+        const at = idx * step;
+        tl.to(w, { opacity: 1, duration: step * 1.4, ease: 'none' }, at);
+        if (ghostWords[idx]) {
+          tl.to(ghostWords[idx], { opacity: 0, duration: step * 1.2, ease: 'none' }, at);
+        }
+      });
+
+      let afterTween: gsap.core.Tween | undefined;
+      let afterTrigger: ScrollTrigger | undefined;
+      if (afterEls.length) {
+        afterTween = gsap.to(afterEls, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+          paused: true,
+        });
+        afterTrigger = ScrollTrigger.create({
+          trigger: root,
+          start: root.dataset.end || 'top 25%',
+          once: true,
+          onEnter: () => afterTween?.play(),
+        });
+      }
+
+      cleanups.push(() => {
+        afterTrigger?.kill();
+        afterTween?.kill();
+        tl.scrollTrigger?.kill();
+        tl.kill();
+        noise.destroy();
+        splitText.revert();
+        splitGhost.revert();
+        root.removeAttribute('data-active');
+        if (afterEls.length) gsap.set(afterEls, { clearProps: 'all' });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initWriteOn);
+  document.addEventListener('astro:before-swap', cleanupWriteOn);
+</script>
